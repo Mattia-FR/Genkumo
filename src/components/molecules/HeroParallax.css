@@ -1,0 +1,26 @@
+.hero-parallax {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 800 / 640;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.hero-parallax__layer {
+  position: absolute;
+  top: -5%;
+  left: -5%;
+  width: 110%;
+  height: 110%;
+  object-fit: contain;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-parallax__layer--clouds {
+  z-index: 1;
+}
+
+.hero-parallax__layer--cloud {
+  z-index: 2;
+}

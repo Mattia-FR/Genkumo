@@ -1,0 +1,43 @@
+.cloud-illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 280px;
+  padding: 2rem;
+  border-radius: 1rem;
+  background: radial-gradient(
+    circle at 60% 40%,
+    color-mix(in srgb, var(--color-three) 35%, transparent),
+    transparent 70%
+  );
+
+  .cloud-illustration__svg {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    color: var(--color-one);
+  }
+
+  .cloud-illustration__cloud {
+    fill: none;
+  }
+
+  .cloud-illustration__dot--accent {
+    fill: var(--color-three);
+  }
+
+  .cloud-illustration__dot--blue {
+    fill: var(--color-four);
+  }
+
+  .cloud-illustration__circuit {
+    stroke: var(--color-one);
+    opacity: 0.6;
+  }
+
+  .cloud-illustration__circuit--blue {
+    stroke: var(--color-four);
+    opacity: 0.8;
+  }
+}
