@@ -44,12 +44,14 @@
 }
 
 @media (min-width: 768px) {
-  .about-section .about-section__inner {
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-  }
+  .about-section {
+    .about-section__inner {
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
 
-  .about-section__logo {
-    max-width: 20rem;
+    .about-section__logo {
+      max-width: 20rem;
+    }
   }
 }

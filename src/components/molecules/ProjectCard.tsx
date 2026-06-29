@@ -1,3 +1,4 @@
+import { useModal } from "../../hooks/useModal";
 import type { Project } from "../../types/content";
 import Tag from "./Tag";
 import "./ProjectCard.css";
@@ -7,29 +8,68 @@ interface ProjectCardProps {
 }
 
 function ProjectCard({ project }: ProjectCardProps) {
+  const { open, portal } = useModal();
+  const titleId = `project-modal-title-${project.id}`;
+
   return (
-    <article className="project-card">
-      <div
-        className="project-card__preview"
-        style={{
-          backgroundColor: project.previewBg,
-          color: project.previewColor,
-        }}
-      >
-        <span className="project-card__preview-label">
-          {project.previewLabel}
-        </span>
-      </div>
-      <div className="project-card__body">
-        <h3 className="project-card__title">{project.title}</h3>
-        <p className="project-card__description">{project.description}</p>
-        <div className="project-card__tags">
-          {project.stack.map((tech) => (
-            <Tag key={tech} label={tech} />
-          ))}
+    <>
+      <button type="button" className="project-card" onClick={open}>
+        <div className="project-card__preview">
+          <img
+            className="project-card__preview-image"
+            src={project.previewImage}
+            alt={`Aperçu du projet ${project.title}`}
+            loading="lazy"
+          />
         </div>
-      </div>
-    </article>
+        <div className="project-card__body">
+          <h3 className="project-card__title">{project.title}</h3>
+          <p className="project-card__description">{project.description}</p>
+          <div className="project-card__tags">
+            {project.stack.map((tech) => (
+              <Tag key={tech} label={tech} />
+            ))}
+          </div>
+        </div>
+      </button>
+
+      {portal(
+        <div className="project-modal">
+          <div className="project-modal__preview">
+            <img
+              className="project-modal__preview-image"
+              src={project.previewImage}
+              alt={`Aperçu du projet ${project.title}`}
+            />
+          </div>
+          <div className="project-modal__body">
+            <h3 className="project-modal__title" id={titleId}>
+              {project.title}
+            </h3>
+            <p className="project-modal__description">{project.description}</p>
+            <div className="project-modal__highlights">
+              <p className="project-modal__highlights-label">Points clés</p>
+              <ul className="project-modal__highlights-list">
+                {project.highlights.map((highlight) => (
+                  <li
+                    key={highlight}
+                    className="project-modal__highlights-item"
+                  >
+                    {highlight}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="project-modal__tags">
+              {project.stack.map((tech) => (
+                <Tag key={tech} label={tech} />
+              ))}
+            </div>
+          </div>
+        </div>,
+        titleId,
+      )}
+    </>
   );
 }
 

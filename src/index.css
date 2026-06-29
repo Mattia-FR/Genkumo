@@ -17,6 +17,7 @@
   --font-two: "DM Serif Display", serif;
 
   --z-header: 100;
+  --z-modal: 200;
 }
 
 #root {
