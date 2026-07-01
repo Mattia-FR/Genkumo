@@ -1,6 +1,14 @@
 import "./Footer.css";
 
-const footerLinks = [{ label: "Mentions légales", href: "#" }];
+type FooterLink = {
+  label: string;
+  href: string;
+  external?: boolean;
+};
+
+const footerLinks: FooterLink[] = [
+  { label: "Mentions légales", href: "#" },
+];
 
 function Footer() {
   return (
