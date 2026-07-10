@@ -21,7 +21,7 @@
   position: relative;
   z-index: 1;
   width: min(100%, 72rem);
-  max-height: calc(100vh - 3rem);
+  max-height: 90vh;
   overflow-y: auto;
   background-color: var(--color-two);
   border: 1px solid color-mix(in srgb, var(--color-one) 8%, transparent);

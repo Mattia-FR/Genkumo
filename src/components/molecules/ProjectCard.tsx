@@ -3,6 +3,8 @@ import type { Project } from "../../types/content";
 import Tag from "./Tag";
 import "./ProjectCard.css";
 
+const MAX_CARD_TAGS = 3;
+
 interface ProjectCardProps {
   project: Project;
 }
@@ -26,9 +28,10 @@ function ProjectCard({ project }: ProjectCardProps) {
           <h3 className="project-card__title">{project.title}</h3>
           <p className="project-card__description">{project.description}</p>
           <div className="project-card__tags">
-            {project.stack.map((tech) => (
+            {project.stack.slice(0, MAX_CARD_TAGS).map((tech) => (
               <Tag key={tech} label={tech} />
             ))}
+            {project.stack.length > MAX_CARD_TAGS && <Tag label="…" />}
           </div>
         </div>
       </button>

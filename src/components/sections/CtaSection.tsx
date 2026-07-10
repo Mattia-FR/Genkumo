@@ -9,7 +9,21 @@ function CtaSection() {
           Un projet en tête ? Parlons-en <em>ensemble.</em>
         </h2>
         <a className="cta-section__button" href={CONTACT_MAILTO}>
-          Me contacter
+          <svg
+            className="cta-section__button-border"
+            viewBox="0 0 277 70"
+            aria-hidden="true"
+          >
+            <rect
+              x="5"
+              y="5"
+              rx="6"
+              fill="none"
+              width="266"
+              height="58"
+            />
+          </svg>
+          <span>Me contacter</span>
         </a>
       </div>
     </section>
