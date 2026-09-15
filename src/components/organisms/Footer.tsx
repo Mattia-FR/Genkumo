@@ -16,7 +16,7 @@ function Footer() {
       <div className="container footer__inner">
         <p className="footer__logo">
           <span className="footer__logo-text">Genkumo</span>
-          <span className="footer__logo-kanji">現雲</span>
+          <span className="footer__logo-kanji">幻雲</span>
         </p>
         <nav className="footer__nav" aria-label="Liens du pied de page">
           <ul className="footer__nav-list">
