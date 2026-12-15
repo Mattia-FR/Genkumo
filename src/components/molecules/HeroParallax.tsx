@@ -1,6 +1,6 @@
 import { type RefObject, useMemo, useRef } from "react";
-import heroCloud from "../../assets/images/hero_cloud.png";
-import heroClouds from "../../assets/images/hero_clouds.png";
+import heroCloud from "../../assets/images/hero_cloud.webp";
+import heroClouds from "../../assets/images/hero_clouds.webp";
 import { useParallaxLayers } from "../../hooks/useParallaxLayers";
 import "./HeroParallax.css";
 
@@ -42,6 +42,7 @@ function HeroParallax({ interactionRef }: HeroParallaxProps) {
         alt="Illustration d'un nuage stylisé en circuit électronique"
         width={800}
         height={640}
+        fetchPriority="high"
         draggable={false}
       />
     </div>

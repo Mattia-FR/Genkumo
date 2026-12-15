@@ -1,5 +1,5 @@
-import hervePreview from "../assets/images/herve.png";
-import sariblogPreview from "../assets/images/sariblog.png";
+import hervePreview from "../assets/images/herve.webp";
+import sariblogPreview from "../assets/images/sariblog.webp";
 import type { Project } from "../types/content";
 
 const projects: Project[] = [

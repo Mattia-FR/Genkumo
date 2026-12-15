@@ -10,7 +10,7 @@ interface ProjectCardProps {
 }
 
 function ProjectCard({ project }: ProjectCardProps) {
-  const { open, portal } = useModal();
+  const { open, modal } = useModal();
   const titleId = `project-modal-title-${project.id}`;
 
   return (
@@ -36,7 +36,7 @@ function ProjectCard({ project }: ProjectCardProps) {
         </div>
       </button>
 
-      {portal(
+      {modal(
         <div className="project-modal">
           <div className="project-modal__preview">
             <img
@@ -46,9 +46,9 @@ function ProjectCard({ project }: ProjectCardProps) {
             />
           </div>
           <div className="project-modal__body">
-            <h3 className="project-modal__title" id={titleId}>
+            <h1 className="project-modal__title" id={titleId}>
               {project.title}
-            </h3>
+            </h1>
             <p className="project-modal__description">{project.description}</p>
             <div className="project-modal__highlights">
               <p className="project-modal__highlights-label">Points clés</p>

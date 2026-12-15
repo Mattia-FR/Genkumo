@@ -1,4 +1,4 @@
-import logoImage from "../../assets/images/logo.png";
+import logoImage from "../../assets/images/logo.webp";
 import "./AboutSection.css";
 
 function AboutSection() {

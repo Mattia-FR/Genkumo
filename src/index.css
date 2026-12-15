@@ -1,4 +1,58 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap");
+/* dm-sans-regular - latin */
+@font-face {
+  font-display: swap;
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400;
+  src: url("./assets/fonts/dm-sans-v17-latin-regular.woff2") format("woff2");
+}
+
+/* dm-sans-500 - latin */
+@font-face {
+  font-display: swap;
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 500;
+  src: url("./assets/fonts/dm-sans-v17-latin-500.woff2") format("woff2");
+}
+
+/* dm-sans-600 - latin */
+@font-face {
+  font-display: swap;
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 600;
+  src: url("./assets/fonts/dm-sans-v17-latin-600.woff2") format("woff2");
+}
+
+/* dm-sans-900 - latin */
+@font-face {
+  font-display: swap;
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 900;
+  src: url("./assets/fonts/dm-sans-v17-latin-900.woff2") format("woff2");
+}
+
+/* dm-serif-display-regular - latin */
+@font-face {
+  font-display: swap;
+  font-family: "DM Serif Display";
+  font-style: normal;
+  font-weight: 400;
+  src: url("./assets/fonts/dm-serif-display-v17-latin-regular.woff2")
+    format("woff2");
+}
+
+/* dm-serif-display-italic - latin */
+@font-face {
+  font-display: swap;
+  font-family: "DM Serif Display";
+  font-style: italic;
+  font-weight: 400;
+  src: url("./assets/fonts/dm-serif-display-v17-latin-italic.woff2")
+    format("woff2");
+}
 
 * {
   margin: 0;
@@ -8,10 +62,9 @@
 
 :root {
   --color-one: #2d0000;
-  --color-two: #fff2f2;
-  --color-three: #ff8c8c; /*#ffaaaa;*/
+  --color-two: #fdf8f6;
+  --color-three: #E96F76; /*#ff8c8c;*/
   --color-four: #b0d5ea;
-  --color-five: #fffbfb;
 
   --font-one: "DM Sans", sans-serif;
   --font-two: "DM Serif Display", serif;
@@ -28,9 +81,10 @@
 
 body {
   min-height: 100vh;
-  background-color: var(--color-five);
+  background-color: var(--color-two);
   color: var(--color-one);
   font-family: var(--font-one);
+  font-size-adjust: from-font;
 }
 
 a {
@@ -46,4 +100,35 @@ button {
   font: inherit;
   color: inherit;
   cursor: pointer;
+}
+
+/* Hides content visually but keeps it in the accessibility tree.
+   :focus-within / :active opt elements out — useful for skip links. */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: calc(var(--z-header) + 1);
+  padding: 0.75rem 1rem;
+  background-color: var(--color-one);
+  color: var(--color-two);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+:where(a:any-link, button):focus-visible {
+  outline: 2px solid var(--color-one);
+  outline-offset: 3px;
 }

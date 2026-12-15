@@ -1,8 +1,8 @@
-import AboutSection from "../sections/AboutSection";
-import CtaSection from "../sections/CtaSection";
-import HeroSection from "../sections/HeroSection";
-import ProjectsSection from "../sections/ProjectsSection";
-import ServicesSection from "../sections/ServicesSection";
+import AboutSection from "../organisms/AboutSection";
+import CtaSection from "../organisms/CtaSection";
+import HeroSection from "../organisms/HeroSection";
+import ProjectsSection from "../organisms/ProjectsSection";
+import ServicesSection from "../organisms/ServicesSection";
 import "./HomePage.css";
 
 function HomePage() {

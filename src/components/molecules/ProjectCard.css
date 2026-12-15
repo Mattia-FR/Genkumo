@@ -7,20 +7,27 @@
   border: 1px solid color-mix(in srgb, var(--color-one) 8%, transparent);
   border-radius: 0.75rem;
   cursor: pointer;
-  transition:
-    transform 0.2s ease-out,
-    box-shadow 0.2s ease-out;
+  transition: box-shadow 0.25s ease-out;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      box-shadow 0.25s ease-out,
+      scale 0.25s ease-out;
+  }
 
   &:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--color-one) 10%, transparent);
+    box-shadow: 0 14px 36px color-mix(in srgb, var(--color-one) 22%, transparent);
+
+    @media (prefers-reduced-motion: no-preference) {
+      scale: 1.02;
+    }
   }
 
   .project-card__preview {
     aspect-ratio: 16 / 10;
     border-radius: 0.75rem 0.75rem 0 0;
     overflow: hidden;
-    background-color: var(--color-five);
+    background-color: var(--color-two);
   }
 
   .project-card__preview-image {
@@ -70,7 +77,7 @@
 }
 
 .project-modal__preview {
-  background-color: var(--color-five);
+  background-color: var(--color-two);
   border-radius: 0.75rem 0.75rem 0 0;
 }
 
@@ -144,7 +151,6 @@
     transition: none;
 
     &:hover {
-      transform: none;
       box-shadow: none;
     }
   }

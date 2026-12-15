@@ -1,63 +1,73 @@
-import { type ReactNode, useCallback, useEffect, useState } from "react";
-import { createPortal } from "react-dom";
+import { type ReactNode, useCallback, useEffect, useRef } from "react";
 import "./useModal.css";
 
-export function useModal() {
-  const [isOpen, setIsOpen] = useState(false);
+const supportsClosedBy =
+  typeof HTMLDialogElement !== "undefined" &&
+  "closedBy" in HTMLDialogElement.prototype;
 
-  const open = useCallback(() => setIsOpen(true), []);
-  const close = useCallback(() => setIsOpen(false), []);
+function isOutsideDialog(
+  event: Pick<PointerEvent, "clientX" | "clientY">,
+  dialog: HTMLDialogElement,
+) {
+  const rect = dialog.getBoundingClientRect();
+  return (
+    event.clientX < rect.left ||
+    event.clientX > rect.right ||
+    event.clientY < rect.top ||
+    event.clientY > rect.bottom
+  );
+}
+
+export function useModal() {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  const open = useCallback(() => {
+    dialogRef.current?.showModal();
+  }, []);
 
   useEffect(() => {
-    if (!isOpen) return;
+    const dialog = dialogRef.current;
+    if (!dialog || supportsClosedBy) return;
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") close();
+    let pressedOutside = false;
+
+    const onPointerDown = (event: PointerEvent) => {
+      pressedOutside = isOutsideDialog(event, dialog);
     };
 
-    document.body.style.overflow = "hidden";
-    document.addEventListener("keydown", handleKeyDown);
+    const onPointerUp = (event: PointerEvent) => {
+      if (pressedOutside && isOutsideDialog(event, dialog)) {
+        dialog.close();
+      }
+      pressedOutside = false;
+    };
+
+    dialog.addEventListener("pointerdown", onPointerDown);
+    dialog.addEventListener("pointerup", onPointerUp);
 
     return () => {
-      document.body.style.overflow = "";
-      document.removeEventListener("keydown", handleKeyDown);
+      dialog.removeEventListener("pointerdown", onPointerDown);
+      dialog.removeEventListener("pointerup", onPointerUp);
     };
-  }, [isOpen, close]);
+  }, []);
 
-  const portal = useCallback(
-    (content: ReactNode, labelId?: string) => {
-      if (!isOpen) return null;
+  const modal = useCallback((content: ReactNode, labelId?: string) => {
+    return (
+      <dialog
+        ref={dialogRef}
+        className="modal"
+        {...(labelId ? { "aria-labelledby": labelId } : {})}
+        {...({ closedby: "any" } as Record<string, string>)}
+      >
+        <form method="dialog">
+          <button type="submit" className="modal__close" aria-label="Fermer">
+            ×
+          </button>
+        </form>
+        {content}
+      </dialog>
+    );
+  }, []);
 
-      return createPortal(
-        <div className="modal">
-          <button
-            type="button"
-            className="modal__backdrop"
-            aria-label="Fermer"
-            onClick={close}
-          />
-          <div
-            className="modal__dialog"
-            role="dialog"
-            aria-modal="true"
-            {...(labelId ? { "aria-labelledby": labelId } : {})}
-          >
-            <button
-              type="button"
-              className="modal__close"
-              onClick={close}
-              aria-label="Fermer"
-            >
-              ×
-            </button>
-            {content}
-          </div>
-        </div>,
-        document.body,
-      );
-    },
-    [isOpen, close],
-  );
-
-  return { isOpen, open, close, portal };
+  return { open, modal };
 }

@@ -1,4 +1,4 @@
-import logoImage from "../../assets/images/logo.png";
+import logoImage from "../../assets/images/logo.webp";
 import { CONTACT_MAILTO } from "../../data/links";
 import { useNavbar } from "../../hooks/useNavbar";
 import "./Header.css";

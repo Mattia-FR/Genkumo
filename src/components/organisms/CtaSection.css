@@ -2,7 +2,7 @@
   width: 100%;
   padding: 3.5rem 0;
   background-color: var(--color-three);
-  color: var(--color-five);
+  color: var(--color-two);
 
   .cta-section__inner {
     display: flex;

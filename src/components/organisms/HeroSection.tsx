@@ -17,7 +17,7 @@ function HeroSection() {
           <p className="hero-section__tagline">
             Du design au déploiement, une seule main sur le projet.
           </p>
-          <h1 className="hero-section__title" id="hero-title">
+          <h1 className="hero-section__title" id="hero-title" tabIndex={-1}>
             Je conçois, je code, <em>je livre</em>.
           </h1>
           <p className="hero-section__subtitle">
