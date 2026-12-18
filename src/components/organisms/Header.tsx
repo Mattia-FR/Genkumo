@@ -6,6 +6,7 @@ import "./Header.css";
 const navLinks = [
   { label: "Services", href: "#services" },
   { label: "Réalisations", href: "#realisations" },
+  { label: "Méthode", href: "#methode" },
   { label: "À propos", href: "#about" },
 ];
 

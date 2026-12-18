@@ -20,11 +20,20 @@
   background-color: color-mix(in srgb, var(--color-one) 40%, transparent);
 }
 
-.modal__close {
-  position: absolute;
+.modal > form {
+  position: sticky;
   top: 0.75rem;
-  right: 0.75rem;
   z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  height: 0;
+  padding-inline: 0.75rem;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.modal__close {
+  pointer-events: auto;
   display: flex;
   align-items: center;
   justify-content: center;

@@ -26,12 +26,17 @@ function ProjectCard({ project }: ProjectCardProps) {
         </div>
         <div className="project-card__body">
           <h3 className="project-card__title">{project.title}</h3>
-          <p className="project-card__description">{project.description}</p>
-          <div className="project-card__tags">
-            {project.stack.slice(0, MAX_CARD_TAGS).map((tech) => (
-              <Tag key={tech} label={tech} />
-            ))}
-            {project.stack.length > MAX_CARD_TAGS && <Tag label="…" />}
+          <p className="project-card__description">{project.summary}</p>
+          <div className="project-card__footer">
+            <div className="project-card__tags">
+              {project.stack.slice(0, MAX_CARD_TAGS).map((tech) => (
+                <Tag key={tech} label={tech} />
+              ))}
+              {project.stack.length > MAX_CARD_TAGS && (
+                <Tag label={`+${project.stack.length - MAX_CARD_TAGS}`} />
+              )}
+            </div>
+            <span className="project-card__detail">Voir le détail →</span>
           </div>
         </div>
       </button>
@@ -46,12 +51,19 @@ function ProjectCard({ project }: ProjectCardProps) {
             />
           </div>
           <div className="project-modal__body">
-            <h1 className="project-modal__title" id={titleId}>
+            <h3 className="project-modal__title" id={titleId}>
               {project.title}
-            </h1>
-            <p className="project-modal__description">{project.description}</p>
+            </h3>
+            <div className="project-modal__description">
+              {project.description.map((section) => (
+                <div key={section.label} className="project-modal__section">
+                  <p className="project-modal__section-label">{section.label}</p>
+                  <p className="project-modal__section-text">{section.text}</p>
+                </div>
+              ))}
+            </div>
             <div className="project-modal__highlights">
-              <p className="project-modal__highlights-label">Points clés</p>
+              <p className="project-modal__highlights-label">Côté technique</p>
               <ul className="project-modal__highlights-list">
                 {project.highlights.map((highlight) => (
                   <li

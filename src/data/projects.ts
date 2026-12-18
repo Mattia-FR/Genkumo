@@ -6,8 +6,22 @@ const projects: Project[] = [
   {
     id: "sariblog",
     title: "Sariblog",
-    description:
-      "CMS blog/portfolio fullstack en TypeScript pour une illustratrice : SPA React (Vite) avec espace d'administration, reliée à une API REST Node.js/Express et une base MySQL. Authentification JWT (access token + refresh en cookie HttpOnly), rôles admin/éditeur et modération du contenu exposé au public.",
+    summary:
+      "Blog et portfolio pour une illustratrice, avec une administration qu'elle gère seule.",
+    description: [
+      {
+        label: "Le besoin",
+        text: "Un espace à elle pour publier ses articles et montrer ses illustrations, avec un contrôle total sur ce qui s'affiche.",
+      },
+      {
+        label: "Ce que j'ai construit",
+        text: "Un blog-portfolio sur mesure avec une administration complète : articles, images, catégories, commentaires modérés, messages de contact. L'accès est sécurisé, avec des rôles administrateur et éditeur.",
+      },
+      {
+        label: "Le résultat",
+        text: "Une plateforme qu'elle gère seule, où rien n'apparaît publiquement sans validation. Bientôt en ligne.",
+      },
+    ],
     stack: [
       "React",
       "TypeScript",
@@ -34,8 +48,22 @@ const projects: Project[] = [
   {
     id: "peintre",
     title: "Hervé Petit",
-    description:
-      "Site vitrine pour l'artiste Hervé Petit : galerie, articles, contact et livre d'or, avec un back-office sécurisé. Frontend React (Vite) branché sur une API REST Express et une base MySQL.",
+    summary:
+      "Site d'artiste avec galeries, articles et livre d'or, que l'artiste alimente lui-même.",
+    description: [
+      {
+        label: "Le besoin",
+        text: "Présenter son travail par séries, parler de ses expositions, recevoir des messages, et pouvoir tenir le site à jour seul, sans passer par un développeur à chaque modification.",
+      },
+      {
+        label: "Ce que j'ai construit",
+        text: "Un site sur mesure dans l'univers de l'artiste, avec une galerie organisée en séries, des articles, un livre d'or modéré et un formulaire de contact. Un espace d'administration simple, livré avec un guide illustré pas à pas.",
+      },
+      {
+        label: "Le résultat",
+        text: "Un site en ligne sur herve-petit.com que l'artiste peut alimenter lui-même : ajouter des œuvres, publier un article, valider les messages de son livre d'or.",
+      },
+    ],
     stack: [
       "React",
       "TypeScript",
