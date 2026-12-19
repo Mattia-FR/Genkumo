@@ -78,9 +78,9 @@
 
   .header__cta {
     display: inline-block;
-    padding: 0.5rem 1.25rem;
+    padding: 0.5rem 0.9rem;
     font-family: var(--font-one);
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     color: var(--color-two);
     font-weight: 600;
     background-color: var(--color-three);
@@ -107,9 +107,30 @@
   transform: translateY(0);
 }
 
+@media (max-width: 400px) {
+  .header .header__inner {
+    gap: 0.5rem;
+    padding-inline: 1rem;
+  }
+
+  .header .header__logo {
+    font-size: 1.1rem;
+  }
+
+  .header .header__cta {
+    padding: 0.45rem 0.6rem;
+    font-size: 0.75rem;
+  }
+}
+
 @media (min-width: 768px) {
   .header .header__nav {
     display: block;
+  }
+
+  .header .header__cta {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.875rem;
   }
 }
 

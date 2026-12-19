@@ -43,7 +43,7 @@ function Header() {
         </nav>
 
         <a className="header__cta" href={CONTACT_MAILTO}>
-          Me contacter
+          Parler de mon projet
         </a>
       </div>
     </header>

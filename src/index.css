@@ -61,10 +61,10 @@
 }
 
 :root {
-  --color-one: #2d0000;
-  --color-two: #fdf8f6;
-  --color-three: #e96f76; /*#ff8c8c;*/
-  --color-four: #b0d5ea;
+  --color-one: #2d0000; /* bordeaux : structure, texte, liens */
+  --color-two: #fdf8f6; /* crème : fond */
+  --color-three: #e96f76; /* corail : action, mot signature, bandeau */
+  --color-four: #b0d5ea; /* bleu : surfaces techniques */
 
   --font-one: "DM Sans", sans-serif;
   --font-two: "DM Serif Display", serif;

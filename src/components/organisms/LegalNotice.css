@@ -37,12 +37,12 @@
 }
 
 .legal-notice__link {
-  color: var(--color-three);
+  color: var(--color-one);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.2rem;
 
   &:hover {
-    color: color-mix(in srgb, var(--color-three) 65%, var(--color-one));
+    text-decoration-thickness: 2px;
   }
 }

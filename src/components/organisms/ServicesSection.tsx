@@ -10,8 +10,9 @@ function ServicesSection() {
       aria-labelledby="services-title"
     >
       <div className="container">
-        <h2 className="services-section__label" id="services-title">
-          Ce que je construis
+        <p className="services-section__label">Pour quel projet ?</p>
+        <h2 className="services-section__title" id="services-title">
+          Trois formats, selon votre besoin.
         </h2>
         <div className="services-section__grid">
           {services.map((service) => (

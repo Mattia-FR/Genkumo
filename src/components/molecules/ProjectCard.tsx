@@ -3,6 +3,8 @@ import type { Project, ProjectDescriptionSection } from "../../types/content";
 import Tag from "./Tag";
 import "./ProjectCard.css";
 
+const MAX_CARD_TECHS = 3;
+
 function ProjectDescriptionText({
   section,
 }: {
@@ -33,8 +35,6 @@ function ProjectDescriptionText({
   );
 }
 
-const MAX_CARD_TAGS = 3;
-
 interface ProjectCardProps {
   project: Project;
 }
@@ -58,15 +58,10 @@ function ProjectCard({ project }: ProjectCardProps) {
           <h3 className="project-card__title">{project.title}</h3>
           <p className="project-card__description">{project.summary}</p>
           <div className="project-card__footer">
-            <div className="project-card__tags">
-              {project.stack.slice(0, MAX_CARD_TAGS).map((tech) => (
-                <Tag key={tech} label={tech} />
-              ))}
-              {project.stack.length > MAX_CARD_TAGS && (
-                <Tag label={`+${project.stack.length - MAX_CARD_TAGS}`} />
-              )}
-            </div>
-            <span className="project-card__detail">Voir le détail →</span>
+            <p className="project-card__stack">
+              {project.stack.slice(0, MAX_CARD_TECHS).join(" · ")}
+            </p>
+            <span className="project-card__detail">Découvrir le projet →</span>
           </div>
         </div>
       </button>
@@ -94,8 +89,10 @@ function ProjectCard({ project }: ProjectCardProps) {
                 </div>
               ))}
             </div>
-            <div className="project-modal__highlights">
-              <p className="project-modal__highlights-label">Côté technique</p>
+            <details className="project-modal__highlights">
+              <summary className="project-modal__highlights-label">
+                Pour les curieux
+              </summary>
               <ul className="project-modal__highlights-list">
                 {project.highlights.map((highlight) => (
                   <li
@@ -106,12 +103,12 @@ function ProjectCard({ project }: ProjectCardProps) {
                   </li>
                 ))}
               </ul>
-            </div>
-            <div className="project-modal__tags">
-              {project.stack.map((tech) => (
-                <Tag key={tech} label={tech} />
-              ))}
-            </div>
+              <div className="project-modal__tags">
+                {project.stack.map((tech) => (
+                  <Tag key={tech} label={tech} />
+                ))}
+              </div>
+            </details>
           </div>
         </div>,
         titleId,

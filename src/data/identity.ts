@@ -10,7 +10,7 @@ export const SITE_HOME_URL = `${SITE_URL}/`;
 export const BRAND_NAME = "Genkumo";
 
 export const BRAND_DESCRIPTION =
-  "Genkumo conçoit et développe des sites sur mesure, des CMS personnalisés et des applications fullstack pour les indépendants et les petites structures. Un seul interlocuteur, du design au déploiement : devis écrit, validations à chaque étape, mise en ligne sur vos comptes, puis un suivi clair.";
+  "Genkumo conçoit et développe des sites sur mesure, des CMS personnalisés et des applications web pour les indépendants et les petites structures. Un seul interlocuteur, du design au déploiement : devis écrit, validations à chaque étape, mise en ligne sur vos comptes, puis un suivi clair.";
 
 /** Profils officiels de la marque (pas de profils personnels). Vide tant qu'aucun n'est maintenu. */
 export const BRAND_PROFILES: readonly BrandProfile[] = [];

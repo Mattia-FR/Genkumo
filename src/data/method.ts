@@ -15,25 +15,25 @@ const methodSteps: MethodStep[] = [
   },
   {
     id: "construction",
-    title: "Je construis, vous validez",
+    title: "Vous validez, étape par étape",
     description: "Vous validez des écrans à chaque étape, pas du code.",
   },
   {
     id: "livraison",
-    title: "Livraison",
+    title: "Vous êtes en ligne, chez vous",
     description:
       "Mise en ligne sur vos propres comptes (domaine, hébergement), guide d'utilisation illustré, validation écrite.",
   },
   {
     id: "apres",
-    title: "Après",
+    title: "Et après ?",
     description:
       "30 jours de corrections incluses, puis une aide à la demande.",
   },
 ];
 
 export const methodExpectation = {
-  title: "Ce que j'attends de vous",
+  title: "Votre part",
   description:
     "Textes et images au bon format, dans les délais convenus. C'est ce qui conditionne le calendrier.",
 };

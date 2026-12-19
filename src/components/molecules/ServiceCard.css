@@ -14,7 +14,7 @@
     width: 2.5rem;
     height: 2.5rem;
     color: var(--color-one);
-    background-color: color-mix(in srgb, var(--color-three) 40%, transparent);
+    background-color: color-mix(in srgb, var(--color-four) 45%, var(--color-two));
     border-radius: 0.5rem;
 
     svg {

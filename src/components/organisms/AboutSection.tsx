@@ -7,8 +7,9 @@ function AboutSection() {
     <section className="about-section" id="about" aria-labelledby="about-title">
       <div className="container about-section__inner">
         <div className="about-section__content">
-          <h2 className="about-section__label" id="about-title">
-            À propos
+          <p className="about-section__label">À propos</p>
+          <h2 className="about-section__title" id="about-title">
+            On avance ensemble, du premier échange à la mise en ligne.
           </h2>
           <p className="about-section__text">{BRAND_DESCRIPTION}</p>
         </div>

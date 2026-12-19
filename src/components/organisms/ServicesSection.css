@@ -8,6 +8,15 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: color-mix(in srgb, var(--color-one) 70%, transparent);
+    margin-bottom: 0.75rem;
+  }
+
+  .services-section__title {
+    font-family: var(--font-two);
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-one);
     margin-bottom: 2rem;
   }
 

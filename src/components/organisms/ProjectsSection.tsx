@@ -10,8 +10,9 @@ function ProjectsSection() {
       aria-labelledby="projects-title"
     >
       <div className="container">
-        <h2 className="projects-section__label" id="projects-title">
-          Réalisations récentes
+        <p className="projects-section__label">Réalisations récentes</p>
+        <h2 className="projects-section__title" id="projects-title">
+          Des projets à l'image de leurs auteurs.
         </h2>
         <div className="projects-section__grid">
           {projects.map((project) => (

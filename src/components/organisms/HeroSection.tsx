@@ -18,18 +18,26 @@ function HeroSection() {
             Du design au déploiement, une seule main sur le projet.
           </p>
           <h1 className="hero-section__title" id="hero-title" tabIndex={-1}>
-            Je conçois, je code, <em>je livre</em>.
+            Votre projet,
+            <br />
+            conçu, codé,
+            <br />
+            <em>livré.</em>
           </h1>
           <p className="hero-section__subtitle">
-            Chaque projet est pensé pour durer — clair, performant, facile à
-            faire évoluer. Pas de template, pas de compromis.
+            Sites sur mesure, CMS personnalisés et applications web pour les
+            indépendants et les petites structures. Chaque projet est pensé pour
+            durer : clair, rapide, facile à faire évoluer. Sans template.
           </p>
           <div className="hero-section__links">
+            <a
+              className="hero-section__link hero-section__link--primary"
+              href={CONTACT_MAILTO}
+            >
+              Parler de mon projet
+            </a>
             <a className="hero-section__link" href="#realisations">
               Voir les réalisations
-            </a>
-            <a className="hero-section__link" href={CONTACT_MAILTO}>
-              Me contacter
             </a>
           </div>
         </div>

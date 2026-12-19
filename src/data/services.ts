@@ -5,7 +5,7 @@ const services: Service[] = [
     id: "site-vitrine",
     title: "Site vitrine",
     description:
-      "Votre image mérite mieux qu'un template. Je conçois des sites sur mesure, pensés pour votre activité et optimisés pour être trouvés.",
+      "Votre image mérite mieux qu'un template. Un site conçu sur mesure pour votre activité, et optimisé pour être trouvé.",
     icon: "layout",
   },
   {
@@ -17,9 +17,9 @@ const services: Service[] = [
   },
   {
     id: "application-fullstack",
-    title: "Application fullstack",
+    title: "Application web",
     description:
-      "Un projet plus ambitieux ? Je construis des applications complètes — frontend, API, base de données — avec une architecture pensée pour évoluer.",
+      "Un projet plus ambitieux ? Une application complète : l'interface, la logique et les données, avec une architecture pensée pour évoluer.",
     icon: "layers",
   },
 ];
