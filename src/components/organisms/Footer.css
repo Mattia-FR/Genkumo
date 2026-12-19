@@ -29,17 +29,11 @@
     opacity: 0.7;
   }
 
-  .footer__nav-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    list-style: none;
-  }
-
-  .footer__nav-link {
+  .footer__legal {
     font-family: var(--font-one);
     font-size: 0.8rem;
     color: color-mix(in srgb, var(--color-one) 75%, transparent);
+    min-block-size: 1.5rem;
     transition: color 0.2s ease;
 
     &:hover {

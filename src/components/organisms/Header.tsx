@@ -1,5 +1,5 @@
 import logoImage from "../../assets/images/logo.webp";
-import { CONTACT_MAILTO } from "../../data/links";
+import { CONTACT_MAILTO } from "../../data/identity";
 import { useNavbar } from "../../hooks/useNavbar";
 import "./Header.css";
 

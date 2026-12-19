@@ -1,4 +1,5 @@
 import "./App.css";
+import StructuredData from "./components/atoms/StructuredData";
 import Footer from "./components/organisms/Footer";
 import Header from "./components/organisms/Header";
 import HomePage from "./components/pages/HomePage";
@@ -6,6 +7,7 @@ import HomePage from "./components/pages/HomePage";
 function App() {
   return (
     <>
+      <StructuredData />
       <a href="#hero-title" className="skip-link visually-hidden">
         Aller au contenu
       </a>

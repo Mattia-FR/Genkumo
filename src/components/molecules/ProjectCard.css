@@ -21,7 +21,8 @@
 
   &:hover {
     border-color: color-mix(in srgb, var(--color-one) 22%, transparent);
-    box-shadow: 0 14px 36px color-mix(in srgb, var(--color-one) 22%, transparent);
+    box-shadow: 0 14px 36px
+      color-mix(in srgb, var(--color-one) 22%, transparent);
 
     @media (prefers-reduced-motion: no-preference) {
       scale: 1.02;
@@ -148,6 +149,17 @@
   font-size: 0.9375rem;
   line-height: 1.6;
   color: color-mix(in srgb, var(--color-one) 80%, transparent);
+}
+
+.project-modal__section-link {
+  color: var(--color-three);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+
+  &:hover {
+    color: color-mix(in srgb, var(--color-three) 65%, var(--color-one));
+  }
 }
 
 .project-modal__highlights {

@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { CONTACT_MAILTO } from "../../data/links";
+import { CONTACT_MAILTO } from "../../data/identity";
 import HeroParallax from "../molecules/HeroParallax";
 import "./HeroSection.css";
 

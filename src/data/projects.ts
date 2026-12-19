@@ -62,6 +62,10 @@ const projects: Project[] = [
       {
         label: "Le résultat",
         text: "Un site en ligne sur herve-petit.com que l'artiste peut alimenter lui-même : ajouter des œuvres, publier un article, valider les messages de son livre d'or.",
+        link: {
+          href: "https://herve-petit.com/",
+          label: "herve-petit.com",
+        },
       },
     ],
     stack: [

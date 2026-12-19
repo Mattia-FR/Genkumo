@@ -1,4 +1,4 @@
-import { CONTACT_MAILTO } from "../../data/links";
+import { CONTACT_MAILTO } from "../../data/identity";
 import "./CtaSection.css";
 
 function CtaSection() {

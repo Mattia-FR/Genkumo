@@ -1,16 +1,10 @@
+import { useModal } from "../../hooks/useModal";
+import LegalNotice, { LEGAL_NOTICE_TITLE_ID } from "./LegalNotice";
 import "./Footer.css";
 
-type FooterLink = {
-  label: string;
-  href: string;
-  external?: boolean;
-};
-
-const footerLinks: FooterLink[] = [
-  { label: "Mentions légales", href: "#" },
-];
-
 function Footer() {
+  const { open, modal } = useModal();
+
   return (
     <footer className="footer">
       <div className="container footer__inner">
@@ -18,24 +12,11 @@ function Footer() {
           <span className="footer__logo-text">Genkumo</span>
           <span className="footer__logo-kanji">幻雲</span>
         </p>
-        <nav className="footer__nav" aria-label="Liens du pied de page">
-          <ul className="footer__nav-list">
-            {footerLinks.map((link) => (
-              <li key={link.label}>
-                <a
-                  className="footer__nav-link"
-                  href={link.href}
-                  {...(link.external
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <button type="button" className="footer__legal" onClick={open}>
+          Mentions légales
+        </button>
       </div>
+      {modal(<LegalNotice />, LEGAL_NOTICE_TITLE_ID)}
     </footer>
   );
 }

@@ -7,9 +7,15 @@ export interface Service {
   icon: ServiceIcon;
 }
 
+export interface ProjectDescriptionLink {
+  href: string;
+  label: string;
+}
+
 export interface ProjectDescriptionSection {
   label: string;
   text: string;
+  link?: ProjectDescriptionLink;
 }
 
 export interface Project {

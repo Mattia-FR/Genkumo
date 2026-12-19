@@ -16,8 +16,7 @@ const methodSteps: MethodStep[] = [
   {
     id: "construction",
     title: "Je construis, vous validez",
-    description:
-      "Vous validez des écrans à chaque étape, pas du code.",
+    description: "Vous validez des écrans à chaque étape, pas du code.",
   },
   {
     id: "livraison",
@@ -29,7 +28,7 @@ const methodSteps: MethodStep[] = [
     id: "apres",
     title: "Après",
     description:
-      "[durée] de corrections incluses, puis une aide à la demande.",
+      "30 jours de corrections incluses, puis une aide à la demande.",
   },
 ];
 

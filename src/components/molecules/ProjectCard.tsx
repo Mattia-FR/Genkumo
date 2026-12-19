@@ -1,7 +1,37 @@
 import { useModal } from "../../hooks/useModal";
-import type { Project } from "../../types/content";
+import type { Project, ProjectDescriptionSection } from "../../types/content";
 import Tag from "./Tag";
 import "./ProjectCard.css";
+
+function ProjectDescriptionText({
+  section,
+}: {
+  section: ProjectDescriptionSection;
+}) {
+  const { text, link } = section;
+
+  if (!link || !text.includes(link.label)) {
+    return <p className="project-modal__section-text">{text}</p>;
+  }
+
+  const [before, after] = text.split(link.label);
+
+  return (
+    <p className="project-modal__section-text">
+      {before}
+      <a
+        className="project-modal__section-link"
+        href={link.href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {link.label}
+        <span className="visually-hidden"> (nouvel onglet)</span>
+      </a>
+      {after}
+    </p>
+  );
+}
 
 const MAX_CARD_TAGS = 3;
 
@@ -57,8 +87,10 @@ function ProjectCard({ project }: ProjectCardProps) {
             <div className="project-modal__description">
               {project.description.map((section) => (
                 <div key={section.label} className="project-modal__section">
-                  <p className="project-modal__section-label">{section.label}</p>
-                  <p className="project-modal__section-text">{section.text}</p>
+                  <p className="project-modal__section-label">
+                    {section.label}
+                  </p>
+                  <ProjectDescriptionText section={section} />
                 </div>
               ))}
             </div>

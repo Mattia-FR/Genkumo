@@ -51,10 +51,6 @@
 
   &:hover {
     color: var(--color-one);
-    background-color: color-mix(
-      in srgb,
-      var(--color-one) 6%,
-      var(--color-two)
-    );
+    background-color: color-mix(in srgb, var(--color-one) 6%, var(--color-two));
   }
 }
