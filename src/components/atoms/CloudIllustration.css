@@ -4,7 +4,7 @@
   justify-content: center;
   width: 100%;
   min-height: 280px;
-  padding: 2rem;
+  padding: var(--space-size-five);
   border-radius: 1rem;
   background: radial-gradient(
     circle at 60% 40%,

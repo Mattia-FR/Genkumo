@@ -5,6 +5,13 @@ const supportsClosedBy =
   typeof HTMLDialogElement !== "undefined" &&
   "closedBy" in HTMLDialogElement.prototype;
 
+type ClosedBy = "any" | "closerequest";
+
+type UseModalOptions = {
+  className?: string;
+  closedBy?: ClosedBy;
+};
+
 function isOutsideDialog(
   event: Pick<PointerEvent, "clientX" | "clientY">,
   dialog: HTMLDialogElement,
@@ -18,16 +25,23 @@ function isOutsideDialog(
   );
 }
 
-export function useModal() {
+export function useModal({
+  className,
+  closedBy = "any",
+}: UseModalOptions = {}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const open = useCallback(() => {
     dialogRef.current?.showModal();
   }, []);
 
+  const close = useCallback(() => {
+    dialogRef.current?.close();
+  }, []);
+
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (!dialog || supportsClosedBy) return;
+    if (!dialog || supportsClosedBy || closedBy !== "any") return;
 
     let pressedOutside = false;
 
@@ -49,25 +63,33 @@ export function useModal() {
       dialog.removeEventListener("pointerdown", onPointerDown);
       dialog.removeEventListener("pointerup", onPointerUp);
     };
-  }, []);
+  }, [closedBy]);
 
-  const modal = useCallback((content: ReactNode, labelId?: string) => {
-    return (
-      <dialog
-        ref={dialogRef}
-        className="modal"
-        {...(labelId ? { "aria-labelledby": labelId } : {})}
-        {...({ closedby: "any" } as Record<string, string>)}
-      >
-        <form method="dialog">
-          <button type="submit" className="modal__close" aria-label="Fermer">
-            ×
-          </button>
-        </form>
-        {content}
-      </dialog>
-    );
-  }, []);
+  const modal = useCallback(
+    (content: ReactNode, labelId?: string) => {
+      return (
+        <dialog
+          ref={dialogRef}
+          className={className ? `modal ${className}` : "modal"}
+          {...(labelId ? { "aria-labelledby": labelId } : {})}
+          {...({ closedby: closedBy } as Record<string, string>)}
+        >
+          <div className="modal__toolbar">
+            <button
+              type="button"
+              className="modal__close"
+              aria-label="Fermer"
+              onClick={close}
+            >
+              ×
+            </button>
+          </div>
+          {content}
+        </dialog>
+      );
+    },
+    [className, close, closedBy],
+  );
 
-  return { open, modal };
+  return { open, close, modal };
 }

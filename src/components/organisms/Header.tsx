@@ -1,5 +1,4 @@
 import logoImage from "../../assets/images/logo.webp";
-import { CONTACT_MAILTO } from "../../data/identity";
 import { useNavbar } from "../../hooks/useNavbar";
 import "./Header.css";
 
@@ -10,7 +9,11 @@ const navLinks = [
   { label: "À propos", href: "#about" },
 ];
 
-function Header() {
+type HeaderProps = {
+  onContact: () => void;
+};
+
+function Header({ onContact }: HeaderProps) {
   const isVisible = useNavbar();
 
   return (
@@ -42,9 +45,9 @@ function Header() {
           </ul>
         </nav>
 
-        <a className="header__cta" href={CONTACT_MAILTO}>
+        <button className="header__cta" type="button" onClick={onContact}>
           Parler de mon projet
-        </a>
+        </button>
       </div>
     </header>
   );

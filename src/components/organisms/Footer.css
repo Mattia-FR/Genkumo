@@ -1,21 +1,21 @@
 .footer {
-  padding: 2rem 0;
+  padding: var(--space-size-five) var(--space-size-one);
   background-color: var(--color-two);
   border-top: 1px solid color-mix(in srgb, var(--color-one) 8%, transparent);
 
   .footer__inner {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: var(--gap-size-three);
     align-items: flex-start;
   }
 
   .footer__logo {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--gap-size-one);
     font-family: var(--font-two);
-    font-size: 1.125rem;
+    font-size: var(--font-size-four);
     color: var(--color-one);
   }
 
@@ -25,13 +25,13 @@
 
   .footer__logo-kanji {
     font-family: var(--font-one);
-    font-size: 0.85em;
+    font-size: var(--font-size-two);
     opacity: 0.7;
   }
 
   .footer__legal {
     font-family: var(--font-one);
-    font-size: 0.8rem;
+    font-size: var(--font-size-one);
     color: color-mix(in srgb, var(--color-one) 75%, transparent);
     min-block-size: 1.5rem;
     transition: color 0.2s ease;

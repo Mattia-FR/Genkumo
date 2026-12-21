@@ -1,14 +1,14 @@
 .method-section {
-  padding: 4rem 0;
+  padding: var(--space-size-seven) var(--space-size-one);
 
   .method-section__label {
     font-family: var(--font-one);
-    font-size: 0.75rem;
+    font-size: var(--font-size-one);
     font-weight: 500;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: color-mix(in srgb, var(--color-one) 70%, transparent);
-    margin-bottom: 0.75rem;
+    margin-bottom: var(--space-size-three);
   }
 
   .method-section__title {
@@ -17,71 +17,84 @@
     font-weight: 400;
     line-height: 1.2;
     color: var(--color-one);
-    margin-bottom: 2rem;
+    margin-bottom: var(--space-size-five);
   }
 
   .method-section__layout {
     display: grid;
-    gap: 2.5rem;
+    gap: var(--gap-size-five);
   }
 
   .method-section__list {
     display: flex;
     flex-direction: column;
-    gap: 1.75rem;
+    gap: var(--gap-size-four);
     list-style: none;
   }
 
   .method-section__step {
     display: grid;
-    grid-template-columns: 3.25rem 1fr;
-    gap: 1rem;
+    grid-template-columns: max-content 1fr;
+    gap: var(--gap-size-two);
     align-items: start;
   }
 
   .method-section__number {
+    inline-size: 1.15em;
     font-family: var(--font-two);
-    font-size: clamp(1.85rem, 1.55rem + 0.9vw, 2.25rem);
+    font-size: clamp(3.7rem, 3.1rem + 1.8vw, 4.5rem);
     line-height: 1;
     color: var(--color-four);
+    margin-block-start: -0.22em;
+  }
+
+  @supports (text-box: trim-start) {
+    .method-section__number {
+      margin-block-start: 0;
+      text-box: trim-start cap alphabetic;
+    }
+
+    .method-section__step-title {
+      text-box: trim-start cap alphabetic;
+    }
   }
 
   .method-section__body {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: var(--gap-size-one);
   }
 
   .method-section__step-title {
     font-family: var(--font-two);
-    font-size: 1.25rem;
+    font-size: var(--font-size-five);
     font-weight: 400;
     color: var(--color-one);
   }
 
   .method-section__step-text {
     font-family: var(--font-one);
-    font-size: 0.95rem;
+    font-size: var(--font-size-three);
     line-height: 1.65;
     color: color-mix(in srgb, var(--color-one) 80%, transparent);
   }
 
   .method-section__expectation {
-    padding-top: 1.5rem;
+    padding-top: var(--space-size-four);
     border-top: 1px solid color-mix(in srgb, var(--color-one) 12%, transparent);
   }
 
   .method-section__expectation-title {
     font-family: var(--font-two);
-    font-size: 1.15rem;
+    font-size: var(--font-size-four);
     font-weight: 400;
     color: var(--color-one);
-    margin-bottom: 0.5rem;
+    margin-bottom: var(--space-size-two);
   }
 
   .method-section__expectation-text {
     font-family: var(--font-one);
-    font-size: 0.95rem;
+    font-size: var(--font-size-three);
     line-height: 1.65;
     color: color-mix(in srgb, var(--color-one) 80%, transparent);
   }
@@ -91,13 +104,13 @@
   .method-section {
     .method-section__layout {
       grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: start;
+      gap: var(--gap-size-six);
+      align-items: stretch;
     }
 
     .method-section__expectation {
-      padding-top: 0;
-      padding-inline-start: 2rem;
+      padding-top: var(--space-size-one);
+      padding-inline-start: var(--space-size-five);
       border-top: none;
       border-inline-start: 1px solid
         color-mix(in srgb, var(--color-one) 12%, transparent);

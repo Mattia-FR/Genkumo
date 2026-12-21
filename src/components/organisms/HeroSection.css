@@ -10,12 +10,12 @@
   .hero-section__content {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: var(--gap-size-three);
   }
 
   .hero-section__tagline {
     font-family: var(--font-one);
-    font-size: 0.75rem;
+    font-size: var(--font-size-one);
     font-weight: 500;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -37,7 +37,7 @@
 
   .hero-section__subtitle {
     font-family: var(--font-one);
-    font-size: 1rem;
+    font-size: var(--font-size-three);
     line-height: 1.6;
     max-width: 32rem;
     color: color-mix(in srgb, var(--color-one) 80%, transparent);
@@ -46,13 +46,13 @@
   .hero-section__links {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.5rem;
-    margin-top: 1rem;
+    gap: var(--gap-size-three);
+    margin-top: var(--space-size-three);
   }
 
   .hero-section__link {
     font-family: var(--font-one);
-    font-size: 0.9rem;
+    font-size: var(--font-size-two);
     font-weight: 600;
     color: var(--color-one);
     text-decoration: underline;
@@ -68,7 +68,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.7rem 1.25rem;
+    padding: var(--space-size-two) var(--space-size-four);
     color: var(--color-two);
     text-decoration: none;
     background-color: var(--color-three);

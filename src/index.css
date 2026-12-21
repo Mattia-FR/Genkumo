@@ -55,8 +55,8 @@
 }
 
 * {
-  margin: 0;
-  padding: 0;
+  margin: var(--space-size-one);
+  padding: var(--space-size-one);
   box-sizing: border-box;
 }
 
@@ -68,6 +68,29 @@
 
   --font-one: "DM Sans", sans-serif;
   --font-two: "DM Serif Display", serif;
+
+  --font-size-one: 0.75rem;
+  --font-size-two: 0.875rem;
+  --font-size-three: 1rem;
+  --font-size-four: 1.125rem;
+  --font-size-five: 1.25rem;
+  --font-size-six: 1.5rem;
+
+  --gap-size-one: 0.5rem;
+  --gap-size-two: 1rem;
+  --gap-size-three: 1.5rem;
+  --gap-size-four: 2rem;
+  --gap-size-five: 2.5rem;
+  --gap-size-six: 3rem;
+
+  --space-size-one: 0;
+  --space-size-two: 0.5rem;
+  --space-size-three: 1rem;
+  --space-size-four: 1.5rem;
+  --space-size-five: 2rem;
+  --space-size-six: 2.5rem;
+  --space-size-seven: 4rem;
+  --space-size-eight: auto;
 
   --z-header: 100;
   --z-modal: 200;
@@ -95,8 +118,8 @@ a {
 button {
   background: none;
   border: none;
-  padding: 0;
-  margin: 0;
+  padding: var(--space-size-one);
+  margin: var(--space-size-one);
   font: inherit;
   color: inherit;
   cursor: pointer;
@@ -110,8 +133,8 @@ button {
   overflow: hidden;
   width: 1px;
   height: 1px;
-  padding: 0;
-  margin: -1px;
+  padding: var(--space-size-one);
+  margin: var(--space-size-one);
   border: 0;
   white-space: nowrap;
 }
@@ -121,7 +144,7 @@ button {
   top: 0.75rem;
   left: 0.75rem;
   z-index: calc(var(--z-header) + 1);
-  padding: 0.75rem 1rem;
+  padding: var(--space-size-three) var(--space-size-three);
   background-color: var(--color-one);
   color: var(--color-two);
   font-weight: 600;

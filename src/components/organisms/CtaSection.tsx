@@ -1,7 +1,10 @@
-import { CONTACT_MAILTO } from "../../data/identity";
 import "./CtaSection.css";
 
-function CtaSection() {
+type CtaSectionProps = {
+  onContact: () => void;
+};
+
+function CtaSection({ onContact }: CtaSectionProps) {
   return (
     <section className="cta-section" aria-labelledby="cta-title">
       <div className="container cta-section__inner">
@@ -11,7 +14,11 @@ function CtaSection() {
           </h2>
           <p className="cta-section__note">Le premier échange est gratuit.</p>
         </div>
-        <a className="cta-section__button" href={CONTACT_MAILTO}>
+        <button
+          className="cta-section__button"
+          type="button"
+          onClick={onContact}
+        >
           <svg
             className="cta-section__button-border"
             viewBox="0 0 277 70"
@@ -20,7 +27,7 @@ function CtaSection() {
             <rect x="5" y="5" rx="6" fill="none" width="266" height="58" />
           </svg>
           <span>Parler de mon projet</span>
-        </a>
+        </button>
       </div>
     </section>
   );

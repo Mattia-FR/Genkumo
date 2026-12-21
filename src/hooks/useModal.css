@@ -1,8 +1,8 @@
 .modal {
   width: min(calc(100% - 3rem), 72rem);
   max-height: min(90vh, calc(100% - 3rem));
-  margin: auto;
-  padding: 0;
+  margin: var(--space-size-eight);
+  padding: var(--space-size-one);
   overflow-y: auto;
   border: 1px solid color-mix(in srgb, var(--color-one) 8%, transparent);
   border-radius: 0.75rem;
@@ -20,14 +20,24 @@
   background-color: color-mix(in srgb, var(--color-one) 40%, transparent);
 }
 
-.modal > form {
+.modal--contact {
+  width: min(calc(100% - 3rem), 40rem);
+}
+
+@media (min-width: 768px) {
+  .modal--contact {
+    width: min(calc(100% - 3rem), 64rem);
+  }
+}
+
+.modal__toolbar {
   position: sticky;
   top: 0.75rem;
   z-index: 1;
   display: flex;
   justify-content: flex-end;
   height: 0;
-  padding-inline: 0.75rem;
+  padding-inline: var(--space-size-three);
   overflow: visible;
   pointer-events: none;
 }
@@ -39,7 +49,7 @@
   justify-content: center;
   width: 2rem;
   height: 2rem;
-  font-size: 1.5rem;
+  font-size: var(--font-size-six);
   line-height: 1;
   color: color-mix(in srgb, var(--color-one) 60%, transparent);
   background-color: var(--color-two);

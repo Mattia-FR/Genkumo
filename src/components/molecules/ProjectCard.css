@@ -47,20 +47,20 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 0.75rem;
-    padding: 1.25rem 1.5rem 1.5rem;
+    gap: var(--gap-size-two);
+    padding: var(--space-size-four) var(--space-size-four) var(--space-size-four);
   }
 
   .project-card__title {
     font-family: var(--font-two);
-    font-size: 1.125rem;
+    font-size: var(--font-size-four);
     font-weight: 400;
     color: var(--color-three);
   }
 
   .project-card__description {
     font-family: var(--font-one);
-    font-size: 0.875rem;
+    font-size: var(--font-size-two);
     line-height: 1.5;
     color: color-mix(in srgb, var(--color-one) 75%, transparent);
     transition: color 0.2s ease-out;
@@ -77,16 +77,16 @@
   .project-card__footer {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    margin-top: auto;
+    gap: var(--gap-size-two);
+    margin-top: var(--space-size-eight);
   }
 
   .project-card__stack {
     align-self: center;
     width: fit-content;
-    padding: 0.25rem 0.75rem;
+    padding: var(--space-size-two) var(--space-size-three);
     font-family: var(--font-one);
-    font-size: 0.75rem;
+    font-size: var(--font-size-one);
     line-height: 1.4;
     color: var(--color-one);
     border: 1px solid var(--color-four);
@@ -95,7 +95,7 @@
 
   .project-card__detail {
     font-family: var(--font-one);
-    font-size: 0.8125rem;
+    font-size: var(--font-size-two);
     font-weight: 500;
     color: var(--color-three);
   }
@@ -116,33 +116,33 @@
 .project-modal__body {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding: 1.5rem;
+  gap: var(--gap-size-two);
+  padding: var(--space-size-four);
 }
 
 .project-modal__title {
   font-family: var(--font-two);
-  font-size: 1.25rem;
+  font-size: var(--font-size-five);
   font-weight: 400;
   color: var(--color-three);
-  padding-right: 2rem;
+  padding-right: var(--space-size-five);
 }
 
 .project-modal__description {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--gap-size-two);
 }
 
 .project-modal__section {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: var(--gap-size-one);
 }
 
 .project-modal__section-label {
   font-family: var(--font-one);
-  font-size: 0.75rem;
+  font-size: var(--font-size-one);
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -151,7 +151,7 @@
 
 .project-modal__section-text {
   font-family: var(--font-one);
-  font-size: 0.9375rem;
+  font-size: var(--font-size-three);
   line-height: 1.6;
   color: color-mix(in srgb, var(--color-one) 80%, transparent);
 }
@@ -170,12 +170,12 @@
 .project-modal__highlights {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--gap-size-one);
 }
 
 .project-modal__highlights-label {
   font-family: var(--font-one);
-  font-size: 0.75rem;
+  font-size: var(--font-size-one);
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -186,15 +186,15 @@
 .project-modal__highlights-list {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
-  padding-left: 1.125rem;
+  gap: var(--gap-size-one);
+  margin-top: var(--space-size-two);
+  padding-left: var(--space-size-three);
   list-style-type: disc;
 }
 
 .project-modal__highlights-item {
   font-family: var(--font-one);
-  font-size: 0.875rem;
+  font-size: var(--font-size-two);
   line-height: 1.5;
   color: color-mix(in srgb, var(--color-one) 80%, transparent);
 }
@@ -202,8 +202,8 @@
 .project-modal__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1.5rem;
+  gap: var(--gap-size-one);
+  margin-top: var(--space-size-four);
 }
 
 @media (prefers-reduced-motion: reduce) {

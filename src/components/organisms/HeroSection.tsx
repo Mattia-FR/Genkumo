@@ -1,9 +1,12 @@
 import { useRef } from "react";
-import { CONTACT_MAILTO } from "../../data/identity";
 import HeroParallax from "../molecules/HeroParallax";
 import "./HeroSection.css";
 
-function HeroSection() {
+type HeroSectionProps = {
+  onContact: () => void;
+};
+
+function HeroSection({ onContact }: HeroSectionProps) {
   const heroRef = useRef<HTMLElement>(null);
 
   return (
@@ -30,12 +33,13 @@ function HeroSection() {
             durer : clair, rapide, facile à faire évoluer. Sans template.
           </p>
           <div className="hero-section__links">
-            <a
+            <button
               className="hero-section__link hero-section__link--primary"
-              href={CONTACT_MAILTO}
+              type="button"
+              onClick={onContact}
             >
               Parler de mon projet
-            </a>
+            </button>
             <a className="hero-section__link" href="#realisations">
               Voir les réalisations
             </a>

@@ -1,28 +1,28 @@
 .legal-notice {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  padding: 1.5rem;
+  gap: var(--gap-size-three);
+  padding: var(--space-size-four);
   max-width: 40rem;
 }
 
 .legal-notice__title {
   font-family: var(--font-two);
-  font-size: 1.5rem;
+  font-size: var(--font-size-six);
   font-weight: 400;
   color: var(--color-one);
-  padding-right: 2rem;
+  padding-right: var(--space-size-five);
 }
 
 .legal-notice__section {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--gap-size-one);
 }
 
 .legal-notice__heading {
   font-family: var(--font-one);
-  font-size: 0.75rem;
+  font-size: var(--font-size-one);
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -31,7 +31,7 @@
 
 .legal-notice__section p {
   font-family: var(--font-one);
-  font-size: 0.9375rem;
+  font-size: var(--font-size-three);
   line-height: 1.6;
   color: color-mix(in srgb, var(--color-one) 80%, transparent);
 }

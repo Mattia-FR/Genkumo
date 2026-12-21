@@ -1,8 +1,8 @@
 .tag {
   display: inline-block;
-  padding: 0.25rem 0.75rem;
+  padding: var(--space-size-two) var(--space-size-three);
   font-family: var(--font-one);
-  font-size: 0.75rem;
+  font-size: var(--font-size-one);
   color: var(--color-one);
   background-color: color-mix(in srgb, var(--color-four) 25%, transparent);
   border: 1px solid color-mix(in srgb, var(--color-four) 60%, transparent);

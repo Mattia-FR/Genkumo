@@ -10,17 +10,17 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    padding-top: 1rem;
-    padding-bottom: 1rem;
+    gap: var(--gap-size-two);
+    padding-top: var(--space-size-three);
+    padding-bottom: var(--space-size-three);
   }
 
   .header__logo {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--gap-size-one);
     font-family: var(--font-two);
-    font-size: 1.25rem;
+    font-size: var(--font-size-five);
     color: var(--color-one);
     white-space: nowrap;
     flex-shrink: 0;
@@ -47,7 +47,7 @@
 
   .header__nav-list {
     display: flex;
-    gap: 2rem;
+    gap: var(--gap-size-four);
     list-style: none;
   }
 
@@ -55,7 +55,7 @@
     position: relative;
     display: inline-block;
     font-family: var(--font-one);
-    font-size: 0.875rem;
+    font-size: var(--font-size-two);
     color: var(--color-one);
 
     &::after {
@@ -78,9 +78,9 @@
 
   .header__cta {
     display: inline-block;
-    padding: 0.5rem 0.9rem;
+    padding: var(--space-size-two) var(--space-size-three);
     font-family: var(--font-one);
-    font-size: 0.8125rem;
+    font-size: var(--font-size-two);
     color: var(--color-two);
     font-weight: 600;
     background-color: var(--color-three);
@@ -109,17 +109,17 @@
 
 @media (max-width: 400px) {
   .header .header__inner {
-    gap: 0.5rem;
-    padding-inline: 1rem;
+    gap: var(--gap-size-one);
+    padding-inline: var(--space-size-three);
   }
 
   .header .header__logo {
-    font-size: 1.1rem;
+    font-size: var(--font-size-four);
   }
 
   .header .header__cta {
-    padding: 0.45rem 0.6rem;
-    font-size: 0.75rem;
+    padding: var(--space-size-two) var(--space-size-two);
+    font-size: var(--font-size-one);
   }
 }
 
@@ -129,8 +129,8 @@
   }
 
   .header .header__cta {
-    padding: 0.5rem 1.25rem;
-    font-size: 0.875rem;
+    padding: var(--space-size-two) var(--space-size-four);
+    font-size: var(--font-size-two);
   }
 }
 
