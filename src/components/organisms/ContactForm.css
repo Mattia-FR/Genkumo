@@ -53,7 +53,20 @@
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: 1.5rem 2rem;
-    align-items: start;
+    align-items: stretch;
+  }
+
+  .contact-form__column--stretch,
+  .contact-form__field--grow {
+    min-block-size: 0;
+  }
+
+  .contact-form__field--grow {
+    flex: 1 1 auto;
+  }
+
+  .contact-form__field--grow .contact-form__textarea {
+    flex: 1 1 auto;
   }
 }
 
@@ -138,6 +151,68 @@
 .contact-form__textarea {
   min-height: 9rem;
   resize: vertical;
+}
+
+@supports (appearance: base-select) {
+  .contact-form__select,
+  .contact-form__select::picker(select) {
+    appearance: base-select;
+  }
+
+  .contact-form__select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+
+  .contact-form__select::picker(select) {
+    width: anchor-size(width);
+    padding: var(--space-size-two);
+    background-color: var(--color-two);
+    border: 1px solid color-mix(in srgb, var(--color-one) 35%, transparent);
+    border-radius: 0.375rem;
+    box-shadow: 0 16px 48px color-mix(in srgb, var(--color-one) 15%, transparent);
+  }
+
+  .contact-form__select::picker-icon,
+  .contact-form__select option::checkmark {
+    color: var(--color-one);
+  }
+
+  .contact-form__select option {
+    padding: var(--space-size-two) var(--space-size-three);
+    border-radius: 0.375rem;
+    color: var(--color-one);
+    background-color: var(--color-two);
+    cursor: pointer;
+  }
+
+  .contact-form__select option:hover,
+  .contact-form__select option:focus-visible {
+    background-color: color-mix(
+      in srgb,
+      var(--color-three) 22%,
+      var(--color-two)
+    );
+  }
+
+  .contact-form__select option:checked {
+    background-color: color-mix(
+      in srgb,
+      var(--color-four) 45%,
+      var(--color-two)
+    );
+  }
+
+  .contact-form__select option:checked:hover,
+  .contact-form__select option:checked:focus-visible {
+    background-color: color-mix(
+      in srgb,
+      var(--color-three) 22%,
+      var(--color-four)
+    );
+  }
 }
 
 .contact-form__input:focus-visible,

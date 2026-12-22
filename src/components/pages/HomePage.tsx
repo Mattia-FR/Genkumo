@@ -7,14 +7,14 @@ import ServicesSection from "../organisms/ServicesSection";
 import "./HomePage.css";
 
 type HomePageProps = {
-  onContact: () => void;
+  onContact: (project?: string) => void;
 };
 
 function HomePage({ onContact }: HomePageProps) {
   return (
     <div className="home-page">
       <HeroSection onContact={onContact} />
-      <ServicesSection />
+      <ServicesSection onContact={onContact} />
       <ProjectsSection />
       <MethodSection />
       <AboutSection />

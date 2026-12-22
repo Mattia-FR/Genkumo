@@ -1,3 +1,4 @@
+import { useCallback, useState } from "react";
 import "./App.css";
 import StructuredData from "./components/atoms/StructuredData";
 import ContactForm, {
@@ -12,6 +13,18 @@ function App() {
   const { open, modal } = useModal({
     className: "modal--contact",
   });
+  const [selectedProject, setSelectedProject] = useState<string | null>(null);
+
+  const openContact = useCallback(
+    (project?: string) => {
+      setSelectedProject(project ?? null);
+      // Ouvre après le commit pour que ContactForm lise le bon projet.
+      queueMicrotask(() => {
+        open();
+      });
+    },
+    [open],
+  );
 
   return (
     <>
@@ -19,12 +32,15 @@ function App() {
       <a href="#hero-title" className="skip-link visually-hidden">
         Aller au contenu
       </a>
-      <Header onContact={open} />
+      <Header onContact={openContact} />
       <main className="main-content">
-        <HomePage onContact={open} />
+        <HomePage onContact={openContact} />
       </main>
       <Footer />
-      {modal(<ContactForm />, CONTACT_FORM_TITLE_ID)}
+      {modal(
+        <ContactForm selectedProject={selectedProject} />,
+        CONTACT_FORM_TITLE_ID,
+      )}
     </>
   );
 }

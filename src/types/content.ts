@@ -1,10 +1,22 @@
-export type ServiceIcon = "layout" | "database" | "layers";
+export type ServiceIcon = "page" | "layout" | "database" | "layers";
 
 export interface Service {
   id: string;
   title: string;
-  description: string;
+  price: string;
+  idealFor: string;
+  criteria: [string, string, string];
+  audience: string;
+  includesLabel: string;
+  includes: string[];
+  excludes?: string[];
+  note?: string;
   icon: ServiceIcon;
+}
+
+export interface ServiceConditions {
+  title: string;
+  items: string[];
 }
 
 export interface ProjectDescriptionLink {

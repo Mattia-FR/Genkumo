@@ -17,8 +17,9 @@ const CONTACT_FORM_TITLE_ID = "contact-form-title";
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
 const PROJECT_OPTIONS = [
-  "Création d'un site vitrine",
-  "CMS personnalisé",
+  "Site onepage",
+  "Site vitrine",
+  "Site avec CMS",
   "Application web",
   "Autre / Je ne sais pas encore",
 ] as const;
@@ -42,6 +43,10 @@ const DELAY_OPTIONS = [
 
 type SubmitStatus = "idle" | "submitting" | "success" | "error";
 
+type ContactFormProps = {
+  selectedProject?: string | null;
+};
+
 function RequiredMark() {
   return (
     <>
@@ -52,7 +57,7 @@ function RequiredMark() {
   );
 }
 
-function ContactForm() {
+function ContactForm({ selectedProject = null }: ContactFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLParagraphElement>(null);
   const projetErrorId = useId();
@@ -71,20 +76,35 @@ function ContactForm() {
     const dialog = formRef.current?.closest("dialog");
     if (!dialog) return;
 
-    const focusFirstField = () => {
+    const syncProjectOnOpen = () => {
       if (!dialog.open) return;
-      formRef.current
-        ?.querySelector<HTMLInputElement>('input[name="projet"]')
-        ?.focus();
+      const form = formRef.current;
+      if (!form) return;
+
+      const radios = form.querySelectorAll<HTMLInputElement>(
+        'input[name="projet"]',
+      );
+      radios.forEach((radio) => {
+        radio.checked =
+          selectedProject != null && radio.value === selectedProject;
+      });
+
+      const focusTarget =
+        selectedProject != null
+          ? form.querySelector<HTMLInputElement>(
+              `input[name="projet"][value="${CSS.escape(selectedProject)}"]`,
+            )
+          : form.querySelector<HTMLInputElement>('input[name="projet"]');
+      focusTarget?.focus();
     };
 
-    const observer = new MutationObserver(focusFirstField);
+    const observer = new MutationObserver(syncProjectOnOpen);
     observer.observe(dialog, { attributes: true, attributeFilter: ["open"] });
 
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [selectedProject]);
 
   useEffect(() => {
     if (status === "success" || status === "error") {
@@ -202,7 +222,7 @@ function ContactForm() {
           />
 
           <div className="contact-form__layout">
-            <div className="contact-form__column">
+            <div className="contact-form__column contact-form__column--stretch">
               <fieldset className="contact-form__fieldset contact-form__fieldset--choices">
                 <legend className="contact-form__legend">
                   Votre projet
@@ -234,7 +254,7 @@ function ContactForm() {
                 </p>
               </fieldset>
 
-              <div className="contact-form__field">
+              <div className="contact-form__field contact-form__field--grow">
                 <label className="contact-form__label" htmlFor={detailsId}>
                   Quelques détails
                   <RequiredMark />
@@ -259,7 +279,9 @@ function ContactForm() {
                   Décrivez votre projet en quelques mots.
                 </p>
               </div>
+            </div>
 
+            <div className="contact-form__column">
               <div className="contact-form__field">
                 <label className="contact-form__label" htmlFor={budgetId}>
                   Votre budget{" "}
@@ -300,77 +322,69 @@ function ContactForm() {
                   ))}
                 </div>
               </fieldset>
-            </div>
 
-            <div className="contact-form__column">
-              <fieldset className="contact-form__fieldset">
-                <legend className="contact-form__legend">
-                  Vos coordonnées
-                </legend>
+              <div className="contact-form__field">
+                <label className="contact-form__label" htmlFor={nameId}>
+                  Votre nom
+                  <RequiredMark />
+                </label>
+                <input
+                  className="contact-form__input"
+                  id={nameId}
+                  type="text"
+                  name="name"
+                  required
+                  autoComplete="name"
+                  aria-invalid="false"
+                  data-error={nameErrorId}
+                  onInvalid={handleInvalid}
+                  onBlur={handleBlur}
+                  onInput={handleInput}
+                />
+                <p className="contact-form__error" id={nameErrorId}>
+                  Indiquez votre nom.
+                </p>
+              </div>
 
-                <div className="contact-form__field">
-                  <label className="contact-form__label" htmlFor={nameId}>
-                    Votre nom
-                    <RequiredMark />
-                  </label>
-                  <input
-                    className="contact-form__input"
-                    id={nameId}
-                    type="text"
-                    name="name"
-                    required
-                    autoComplete="name"
-                    aria-invalid="false"
-                    data-error={nameErrorId}
-                    onInvalid={handleInvalid}
-                    onBlur={handleBlur}
-                    onInput={handleInput}
-                  />
-                  <p className="contact-form__error" id={nameErrorId}>
-                    Indiquez votre nom.
-                  </p>
-                </div>
+              <div className="contact-form__field">
+                <label className="contact-form__label" htmlFor={emailId}>
+                  Votre adresse e-mail
+                  <RequiredMark />
+                </label>
+                <input
+                  className="contact-form__input"
+                  id={emailId}
+                  type="email"
+                  name="email"
+                  required
+                  autoComplete="email"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  aria-invalid="false"
+                  data-error={emailErrorId}
+                  onInvalid={handleInvalid}
+                  onBlur={handleBlur}
+                  onInput={handleInput}
+                />
+                <p className="contact-form__error" id={emailErrorId}>
+                  Indiquez une adresse e-mail au format nom@exemple.fr.
+                </p>
+              </div>
 
-                <div className="contact-form__field">
-                  <label className="contact-form__label" htmlFor={emailId}>
-                    Votre adresse e-mail
-                    <RequiredMark />
-                  </label>
-                  <input
-                    className="contact-form__input"
-                    id={emailId}
-                    type="email"
-                    name="email"
-                    required
-                    autoComplete="email"
-                    autoCapitalize="none"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    aria-invalid="false"
-                    data-error={emailErrorId}
-                    onInvalid={handleInvalid}
-                    onBlur={handleBlur}
-                    onInput={handleInput}
-                  />
-                  <p className="contact-form__error" id={emailErrorId}>
-                    Indiquez une adresse e-mail au format nom@exemple.fr.
-                  </p>
-                </div>
-
-                <div className="contact-form__field">
-                  <label className="contact-form__label" htmlFor={phoneId}>
-                    Votre numéro de téléphone{" "}
-                    <span className="contact-form__optional">(facultatif)</span>
-                  </label>
-                  <input
-                    className="contact-form__input"
-                    id={phoneId}
-                    type="tel"
-                    name="telephone"
-                    autoComplete="tel"
-                  />
-                </div>
-              </fieldset>
+              <div className="contact-form__field">
+                <label className="contact-form__label" htmlFor={phoneId}>
+                  Votre numéro de téléphone{" "}
+                  <span className="contact-form__optional">(facultatif)</span>
+                </label>
+                <input
+                  className="contact-form__input"
+                  id={phoneId}
+                  type="tel"
+                  name="telephone"
+                  autoComplete="tel"
+                />
+              </div>
 
               {status === "error" ? (
                 <p
