@@ -4,11 +4,12 @@ const services: Service[] = [
   {
     id: "site-onepage",
     title: "Site onepage",
-    price: "À partir de 700 €",
-    idealFor: "Présenter une activité sur une seule page.",
+    pricePrefix: "À partir de",
+    price: "700 €",
+    idealFor: "présenter une activité sur une seule page.",
     criteria: [
       "1 page",
-      "Contenus non modifiables seul",
+      "Contenus non modifiables par vous",
       "Défilement d’une page",
     ],
     audience:
@@ -31,11 +32,12 @@ const services: Service[] = [
   {
     id: "site-vitrine",
     title: "Site vitrine",
-    price: "À partir de 1 500 €",
-    idealFor: "Présenter une entreprise sur plusieurs pages.",
+    pricePrefix: "À partir de",
+    price: "1 500 €",
+    idealFor: "présenter une entreprise sur plusieurs pages.",
     criteria: [
       "Jusqu’à 5 pages",
-      "Contenus non modifiables seul",
+      "Contenus non modifiables par vous",
       "Navigation entre les pages",
     ],
     audience:
@@ -55,12 +57,13 @@ const services: Service[] = [
   {
     id: "site-cms",
     title: "Site avec CMS",
-    price: "À partir de 2 200 €",
-    idealFor: "Modifier vos contenus vous-même.",
+    pricePrefix: "À partir de",
+    price: "2 200 €",
+    idealFor: "modifier vos contenus vous-même.",
     criteria: [
       "Jusqu’à 5 pages",
       "Vous modifiez vos contenus",
-      "Navigation entre les pages",
+      "Interface d’administration",
     ],
     audience:
       "Pour modifier vous-même vos contenus, sans intervention technique.",
@@ -77,7 +80,7 @@ const services: Service[] = [
     id: "application-web",
     title: "Application web",
     price: "Sur devis",
-    idealFor: "Un outil ou un besoin métier spécifique.",
+    idealFor: "un outil ou un besoin métier spécifique.",
     criteria: [
       "Interface sur mesure",
       "Gestion des utilisateurs et des données",

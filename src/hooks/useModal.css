@@ -24,6 +24,14 @@
   width: min(calc(100% - 3rem), 40rem);
 }
 
+.modal--service {
+  width: min(calc(100% - 3rem), 64rem);
+}
+
+.modal--privacy {
+  width: min(calc(100% - 3rem), 44rem);
+}
+
 @media (min-width: 768px) {
   .modal--contact {
     width: min(calc(100% - 3rem), 64rem);

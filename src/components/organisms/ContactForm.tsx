@@ -25,10 +25,9 @@ const PROJECT_OPTIONS = [
 ] as const;
 
 const BUDGET_OPTIONS = [
-  "Moins de 500 €",
-  "500 à 1 000 €",
-  "1 000 à 2 500 €",
-  "2 500 à 5 000 €",
+  "700 à 1 500 €",
+  "1 500 à 2 200 €",
+  "2 200 à 5 000 €",
   "Plus de 5 000 €",
   "Je ne sais pas encore",
 ] as const;
@@ -45,6 +44,7 @@ type SubmitStatus = "idle" | "submitting" | "success" | "error";
 
 type ContactFormProps = {
   selectedProject?: string | null;
+  onPrivacy: () => void;
 };
 
 function RequiredMark() {
@@ -57,7 +57,7 @@ function RequiredMark() {
   );
 }
 
-function ContactForm({ selectedProject = null }: ContactFormProps) {
+function ContactForm({ selectedProject = null, onPrivacy }: ContactFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLParagraphElement>(null);
   const projetErrorId = useId();
@@ -84,10 +84,11 @@ function ContactForm({ selectedProject = null }: ContactFormProps) {
       const radios = form.querySelectorAll<HTMLInputElement>(
         'input[name="projet"]',
       );
-      radios.forEach((radio) => {
-        radio.checked =
-          selectedProject != null && radio.value === selectedProject;
-      });
+      if (selectedProject != null) {
+        radios.forEach((radio) => {
+          radio.checked = radio.value === selectedProject;
+        });
+      }
 
       const focusTarget =
         selectedProject != null
@@ -194,7 +195,8 @@ function ContactForm({ selectedProject = null }: ContactFormProps) {
           role="status"
           tabIndex={-1}
         >
-          Merci, votre message est bien parti. Je vous réponds dès que possible.
+          Merci, votre message est bien parti. Vous recevrez une réponse dès que
+          possible.
         </p>
       ) : (
         <form
@@ -260,7 +262,7 @@ function ContactForm({ selectedProject = null }: ContactFormProps) {
                   <RequiredMark />
                 </label>
                 <p className="contact-form__hint">
-                  Parlez-moi un peu de votre projet.
+                  Parlez un peu de votre projet.
                 </p>
                 <textarea
                   className="contact-form__textarea"
@@ -268,7 +270,7 @@ function ContactForm({ selectedProject = null }: ContactFormProps) {
                   name="details"
                   required
                   rows={6}
-                  placeholder="Décrivez votre idée, vos besoins, les fonctionnalités que vous imaginez… Même si tout n'est pas encore très clair, je suis là pour vous aider à y voir plus clair."
+                  placeholder="Décrivez votre idée, vos besoins, les fonctionnalités que vous imaginez… Même si tout n'est pas encore très clair, quelques indications suffisent pour commencer."
                   aria-invalid="false"
                   data-error={detailsErrorId}
                   onInvalid={handleInvalid}
@@ -393,7 +395,7 @@ function ContactForm({ selectedProject = null }: ContactFormProps) {
                   role="status"
                   tabIndex={-1}
                 >
-                  L'envoi a échoué. Réessayez, ou écrivez-moi à{" "}
+                  L'envoi a échoué. Réessayez, ou écrivez à{" "}
                   <a className="contact-form__mailto" href={CONTACT_MAILTO}>
                     {CONTACT_EMAIL}
                   </a>
@@ -412,8 +414,24 @@ function ContactForm({ selectedProject = null }: ContactFormProps) {
               </button>
 
               <p className="contact-form__privacy">
-                Ces informations servent uniquement à répondre à votre demande.
-                Elles sont transmises via Web3Forms.
+                Les informations recueillies sont traitées par Bouvier Mattia
+                (Genkumo) pour répondre à votre demande. Les champs marqués d'un
+                astérisque sont obligatoires. Les données sont transmises à
+                Web3Forms pour l'acheminement du message. Vous disposez d'un
+                droit d'accès, de rectification, d'effacement et d'opposition.
+                Pour en savoir plus et exercer vos droits, consultez la{" "}
+                <button
+                  className="contact-form__privacy-link"
+                  type="button"
+                  onClick={onPrivacy}
+                >
+                  politique de confidentialité
+                </button>
+                , ou écrivez à{" "}
+                <a className="contact-form__mailto" href={CONTACT_MAILTO}>
+                  {CONTACT_EMAIL}
+                </a>
+                .
               </p>
             </div>
           </div>

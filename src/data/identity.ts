@@ -42,6 +42,35 @@ export const LEGAL_HOST = {
   phone: "1007",
 } as const;
 
+/** Messagerie du domaine, d'après les enregistrements MX de genkumo.fr. */
+export const LEGAL_MAIL_HOST = {
+  name: "OVH SAS",
+  service: "messagerie OVHcloud",
+  location: "France",
+} as const;
+
+export const FORM_PROCESSOR = {
+  name: "Web3Forms",
+  operator: "Web3Creative",
+  privacyUrl: "https://web3forms.com/privacy",
+  dpaUrl: "https://web3forms.com/dpa",
+} as const;
+
+export const CNIL_COMPLAINT_URL = "https://www.cnil.fr/fr/plaintes";
+
+export const PRIVACY_UPDATED_AT = "23 décembre 2026";
+
+/**
+ * Durées publiées dans la politique de confidentialité.
+ * Les messages sans suite suivent le délai prospect du référentiel CNIL.
+ */
+export const PRIVACY_RETENTION = {
+  unansweredRequest: "3 ans à compter du dernier contact de la personne",
+  clientAccounting: "10 ans",
+  formSubmissions: "3 ans",
+  hostingLogs: "1 an",
+} as const;
+
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 

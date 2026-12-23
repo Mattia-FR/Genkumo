@@ -10,6 +10,13 @@
     align-items: flex-start;
   }
 
+  .footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-size-two);
+    align-items: flex-start;
+  }
+
   .footer__logo {
     display: inline-flex;
     align-items: center;
@@ -29,11 +36,22 @@
     opacity: 0.7;
   }
 
+  .footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-size-two);
+    align-items: flex-start;
+  }
+
+  .footer__email,
   .footer__legal {
     font-family: var(--font-one);
     font-size: var(--font-size-one);
     color: color-mix(in srgb, var(--color-one) 75%, transparent);
     min-block-size: 1.5rem;
+  }
+
+  .footer__legal {
     transition: color 0.2s ease;
 
     &:hover {
@@ -45,7 +63,11 @@
 @media (min-width: 768px) {
   .footer .footer__inner {
     flex-direction: row;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
+  }
+
+  .footer .footer__links {
+    align-items: flex-end;
   }
 }

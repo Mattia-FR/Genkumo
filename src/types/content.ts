@@ -3,6 +3,7 @@ export type ServiceIcon = "page" | "layout" | "database" | "layers";
 export interface Service {
   id: string;
   title: string;
+  pricePrefix?: string;
   price: string;
   idealFor: string;
   criteria: [string, string, string];

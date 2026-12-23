@@ -48,7 +48,8 @@
     flex: 1;
     flex-direction: column;
     gap: var(--gap-size-two);
-    padding: var(--space-size-four) var(--space-size-four) var(--space-size-four);
+    padding: var(--space-size-four) var(--space-size-four)
+      var(--space-size-four);
   }
 
   .project-card__title {
