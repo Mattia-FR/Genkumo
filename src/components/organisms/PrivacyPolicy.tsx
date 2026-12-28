@@ -1,5 +1,4 @@
 import {
-  CNIL_COMPLAINT_URL,
   CONTACT_MAILTO,
   FORM_PROCESSOR,
   LEGAL_HOST,
@@ -11,15 +10,20 @@ import {
 import "./PrivacyPolicy.css";
 
 const PRIVACY_POLICY_TITLE_ID = "privacy-policy-title";
+const CNIL_HOME_URL = "https://www.cnil.fr";
 
 function PrivacyPolicy() {
   return (
     <div className="privacy-policy">
       <h2 className="privacy-policy__title" id={PRIVACY_POLICY_TITLE_ID}>
-        Données personnelles
+        Politique de confidentialité
       </h2>
       <p className="privacy-policy__updated">
-        Dernière mise à jour : {PRIVACY_UPDATED_AT}
+        Genkumo · Dernière mise à jour : {PRIVACY_UPDATED_AT}
+      </p>
+      <p className="privacy-policy__intro">
+        Cette page explique ce que deviennent les données personnelles que vous
+        transmettez sur genkumo.fr.
       </p>
 
       <section
@@ -31,24 +35,17 @@ function PrivacyPolicy() {
         </h3>
         <p>
           {LEGAL_PUBLISHER.name}, {LEGAL_PUBLISHER.status}, exerçant sous le nom
-          commercial {LEGAL_PUBLISHER.tradeName}.
+          commercial {LEGAL_PUBLISHER.tradeName} (SIREN {LEGAL_PUBLISHER.siren})
         </p>
-        <p>Adresse : {LEGAL_PUBLISHER.address}</p>
+        <p>{LEGAL_PUBLISHER.address}</p>
         <p>
-          Email :{" "}
           <a className="privacy-policy__link" href={CONTACT_MAILTO}>
             {LEGAL_PUBLISHER.email}
           </a>
-        </p>
-        <p>
-          Téléphone :{" "}
+          {" · "}
           <a className="privacy-policy__link" href={LEGAL_PUBLISHER.phoneHref}>
             {LEGAL_PUBLISHER.phone}
           </a>
-        </p>
-        <p>
-          Aucun délégué à la protection des données n'a été désigné. Pour toute
-          question sur vos données, écrivez à {LEGAL_PUBLISHER.email}.
         </p>
       </section>
 
@@ -59,30 +56,26 @@ function PrivacyPolicy() {
         <h3 className="privacy-policy__heading" id="privacy-data">
           Données collectées
         </h3>
-        <p>Le site peut traiter les données suivantes :</p>
+        <p>Le formulaire de contact recueille :</p>
         <ul className="privacy-policy__list">
           <li>
-            via le formulaire de contact : nom, adresse e-mail, type de projet
-            et description de la demande, ainsi que, s'ils sont fournis, le
-            numéro de téléphone, la tranche de budget et le délai souhaité ;
+            obligatoirement : le type de projet, sa description, votre nom et
+            votre adresse e-mail ;
           </li>
           <li>
-            via un e-mail ou un appel : les coordonnées et le contenu que vous
-            communiquez ;
-          </li>
-          <li>
-            lors de l'envoi du formulaire : des données techniques liées à la
-            soumission, notamment l'adresse IP, le navigateur, la date et la
-            page d'origine ;
-          </li>
-          <li>
-            lors de la consultation du site : des journaux de connexion tenus
-            par l'hébergeur, notamment l'adresse IP, la date et la page
-            demandée.
+            facultativement : votre budget, le délai souhaité et votre numéro de
+            téléphone.
           </li>
         </ul>
         <p>
-          Le site ne propose ni compte, ni newsletter, ni paiement en ligne.
+          Sans les informations obligatoires, votre demande ne peut pas être
+          envoyée par le formulaire. Merci de ne pas y indiquer de données
+          sensibles (santé, opinions, etc.).
+        </p>
+        <p>
+          Lors de l'envoi, des données techniques peuvent aussi être
+          enregistrées : adresse IP, navigateur, date et heure, page d'origine.
+          L'hébergeur du site enregistre également des journaux de connexion.
         </p>
       </section>
 
@@ -93,49 +86,42 @@ function PrivacyPolicy() {
         <h3 className="privacy-policy__heading" id="privacy-purposes">
           Finalités et bases légales
         </h3>
-        <ul className="privacy-policy__list">
-          <li>
-            Répondre à votre demande, échanger sur votre projet et, le cas
-            échéant, établir un devis : mesures précontractuelles prises à votre
-            demande.
-          </li>
-          <li>
-            Assurer le suivi d'un échange commercial lorsqu'aucun contrat n'est
-            encore conclu : intérêt légitime à répondre aux personnes qui ont
-            sollicité un projet.
-          </li>
-          <li>
-            Exécuter un contrat, facturer et conserver les pièces
-            correspondantes, si une prestation est ensuite conclue : exécution
-            du contrat et obligation légale.
-          </li>
-          <li>
-            Faire fonctionner le site, prévenir le spam et assurer la sécurité :
-            intérêt légitime.
-          </li>
-          <li>
-            Conserver les journaux de connexion de l'hébergement : obligation
-            légale applicable à l'hébergeur.
-          </li>
-        </ul>
+        <table className="privacy-policy__table">
+          <caption className="visually-hidden">
+            Finalités et bases légales des traitements
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Finalité</th>
+              <th scope="col">Base légale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-label="Finalité">
+                Répondre à votre demande et préparer un devis
+              </th>
+              <td data-label="Base légale">
+                Mesures précontractuelles prises à votre demande
+              </td>
+            </tr>
+            <tr>
+              <th scope="row" data-label="Finalité">
+                Protéger le formulaire contre les abus et le spam
+              </th>
+              <td data-label="Base légale">Intérêt légitime</td>
+            </tr>
+            <tr>
+              <th scope="row" data-label="Finalité">
+                Assurer le fonctionnement et la sécurité du site
+              </th>
+              <td data-label="Base légale">Intérêt légitime</td>
+            </tr>
+          </tbody>
+        </table>
         <p>
-          Les données du formulaire ne sont pas utilisées pour une newsletter ni
-          cédées à des fins publicitaires.
-        </p>
-      </section>
-
-      <section
-        className="privacy-policy__section"
-        aria-labelledby="privacy-required"
-      >
-        <h3 className="privacy-policy__heading" id="privacy-required">
-          Champs obligatoires
-        </h3>
-        <p>
-          Le type de projet, la description, le nom et l'adresse e-mail sont
-          nécessaires pour traiter la demande. Sans ces informations, le message
-          ne peut pas être envoyé. Le téléphone, le budget et le délai sont
-          facultatifs.
+          Vos données ne sont ni vendues, ni utilisées pour de la publicité ou
+          une lettre d'information.
         </p>
       </section>
 
@@ -146,68 +132,17 @@ function PrivacyPolicy() {
         <h3 className="privacy-policy__heading" id="privacy-recipients">
           Destinataires
         </h3>
-        <p>Les données sont destinées à {LEGAL_PUBLISHER.name}.</p>
-        <p>Elles peuvent aussi être traitées par les prestataires suivants :</p>
         <ul className="privacy-policy__list">
+          <li>{LEGAL_PUBLISHER.name}, qui traite votre demande.</li>
           <li>
-            {FORM_PROCESSOR.name}, opéré par {FORM_PROCESSOR.operator}, pour
-            acheminer le formulaire jusqu'à la boîte {LEGAL_PUBLISHER.email} ;
+            {FORM_PROCESSOR.name} ({FORM_PROCESSOR.operator}, Inde), qui
+            réceptionne, stocke et transmet les messages du formulaire, avec ses
+            propres sous-traitants, notamment pour l'hébergement et le filtrage
+            du spam.
           </li>
-          <li>
-            {LEGAL_HOST.name}, pour l'hébergement du site et la{" "}
-            {LEGAL_MAIL_HOST.service} ;
-          </li>
-          <li>
-            les sous-traitants de {FORM_PROCESSOR.name} chargés de
-            l'infrastructure, de la sécurité et du filtrage du spam.
-          </li>
+          <li>{LEGAL_MAIL_HOST.name}, qui héberge la boîte de réception.</li>
+          <li>{LEGAL_HOST.name}, qui héberge le site.</li>
         </ul>
-      </section>
-
-      <section
-        className="privacy-policy__section"
-        aria-labelledby="privacy-transfers"
-      >
-        <h3 className="privacy-policy__heading" id="privacy-transfers">
-          Transferts hors Union européenne
-        </h3>
-        <p>
-          {FORM_PROCESSOR.operator} est établi en Inde. L'envoi du formulaire
-          peut donc entraîner un traitement hors de l'Union européenne.{" "}
-          {FORM_PROCESSOR.name} indique encadrer ces transferts par les clauses
-          contractuelles types de la Commission européenne, lorsque celles-ci
-          s'appliquent.
-        </p>
-        <p>
-          Le filtrage anti-spam peut aussi transmettre l'adresse IP et l'adresse
-          e-mail de la personne qui envoie le formulaire à des prestataires
-          situés hors de l'Union européenne.
-        </p>
-        <p>
-          Pour en savoir plus :{" "}
-          <a
-            className="privacy-policy__link"
-            href={FORM_PROCESSOR.privacyUrl}
-            rel="noreferrer"
-            target="_blank"
-          >
-            politique de confidentialité de {FORM_PROCESSOR.name}
-          </a>{" "}
-          et{" "}
-          <a
-            className="privacy-policy__link"
-            href={FORM_PROCESSOR.dpaUrl}
-            rel="noreferrer"
-            target="_blank"
-          >
-            accord de sous-traitance
-          </a>
-          .
-        </p>
-        <p>
-          L'hébergement du site et la messagerie sont assurés par{" "}
-          {LEGAL_HOST.name}, en {LEGAL_MAIL_HOST.location}.
-        </p>
       </section>
 
       <section
@@ -217,44 +152,57 @@ function PrivacyPolicy() {
         <h3 className="privacy-policy__heading" id="privacy-retention">
           Durées de conservation
         </h3>
-        <ul className="privacy-policy__list">
-          <li>
-            Demande sans suite : le temps du traitement, puis au plus{" "}
-            {PRIVACY_RETENTION.unansweredRequest}.
-          </li>
-          <li>
-            Dossier client : pendant la relation contractuelle. Les pièces
-            comptables sont ensuite conservées{" "}
-            {PRIVACY_RETENTION.clientAccounting}.
-          </li>
-          <li>
-            Soumissions conservées par {FORM_PROCESSOR.name} :{" "}
-            {PRIVACY_RETENTION.formSubmissions} par défaut, sauf suppression
-            anticipée.
-          </li>
-          <li>
-            Journaux de connexion de l'hébergeur :{" "}
-            {PRIVACY_RETENTION.hostingLogs}.
-          </li>
-        </ul>
+        <table className="privacy-policy__table">
+          <caption className="visually-hidden">
+            Durées de conservation des données
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Données</th>
+              <th scope="col">Durée</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-label="Données">
+                Messages conservés par {FORM_PROCESSOR.name}
+              </th>
+              <td data-label="Durée">{PRIVACY_RETENTION.formSubmissions}</td>
+            </tr>
+            <tr>
+              <th scope="row" data-label="Données">
+                Échanges sans suite
+              </th>
+              <td data-label="Durée">{PRIVACY_RETENTION.unansweredRequest}</td>
+            </tr>
+            <tr>
+              <th scope="row" data-label="Données">
+                Journaux de connexion du site
+              </th>
+              <td data-label="Durée">{PRIVACY_RETENTION.hostingLogs}</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Si votre demande aboutit à un contrat, les données nécessaires à son
+          suivi et à la facturation sont conservées pendant les durées imposées
+          par la loi.
+        </p>
       </section>
 
       <section
         className="privacy-policy__section"
-        aria-labelledby="privacy-cookies"
+        aria-labelledby="privacy-transfers"
       >
-        <h3 className="privacy-policy__heading" id="privacy-cookies">
-          Cookies et traceurs
+        <h3 className="privacy-policy__heading" id="privacy-transfers">
+          Transferts hors de l'Union européenne
         </h3>
         <p>
-          Le site n'utilise pas de cookies de mesure d'audience, de publicité ni
-          de contenus tiers. Les polices sont hébergées sur le site.
-        </p>
-        <p>
-          Aucun bandeau de consentement n'est donc affiché. Des données
-          techniques de connexion peuvent néanmoins être traitées par
-          l'hébergeur. L'envoi du formulaire implique un appel au service{" "}
-          {FORM_PROCESSOR.name}.
+          L'envoi du formulaire entraîne un traitement de vos données hors de
+          l'Union européenne par {FORM_PROCESSOR.name} et certains de ses
+          sous-traitants. {FORM_PROCESSOR.name} et certains de ses
+          sous-traitants sont situés hors de l'Union européenne, notamment en
+          Inde et aux États-Unis.
         </p>
       </section>
 
@@ -267,35 +215,46 @@ function PrivacyPolicy() {
         </h3>
         <p>
           Vous pouvez demander l'accès à vos données, leur rectification, leur
-          effacement ou la limitation de leur traitement. Lorsque le traitement
-          repose sur l'intérêt légitime, vous pouvez vous y opposer. Lorsque le
-          traitement repose sur des mesures précontractuelles ou un contrat et
-          qu'il est automatisé, vous pouvez demander la portabilité des données
-          que vous avez fournies.
+          effacement ou la limitation de leur traitement. Vous pouvez vous
+          opposer aux traitements fondés sur l'intérêt légitime, et demander la
+          portabilité des données que vous avez fournies dans le cadre d'une
+          demande précontractuelle. Vous pouvez aussi définir des directives sur
+          le sort de vos données après votre décès.
         </p>
         <p>
           Pour exercer ces droits, écrivez à{" "}
           <a className="privacy-policy__link" href={CONTACT_MAILTO}>
             {LEGAL_PUBLISHER.email}
-          </a>
-          . Une réponse vous sera apportée dans un délai d'un mois.
+          </a>{" "}
+          ou à l'adresse postale indiquée plus haut. Une réponse vous est
+          apportée dans un délai d'un mois, qui peut être prolongé dans les cas
+          prévus par le RGPD.
         </p>
         <p>
-          Si vous estimez, après nous avoir contactés, que vos droits ne sont
-          pas respectés, vous pouvez adresser une réclamation à la CNIL :{" "}
+          Si vous estimez que vos droits ne sont pas respectés, vous pouvez
+          adresser une réclamation à la CNIL (
           <a
             className="privacy-policy__link"
-            href={CNIL_COMPLAINT_URL}
+            href={CNIL_HOME_URL}
             rel="noreferrer"
             target="_blank"
           >
-            cnil.fr/fr/plaintes
+            cnil.fr
           </a>
-          .
+          ), 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07.
         </p>
+      </section>
+
+      <section
+        className="privacy-policy__section"
+        aria-labelledby="privacy-cookies"
+      >
+        <h3 className="privacy-policy__heading" id="privacy-cookies">
+          Cookies
+        </h3>
         <p>
-          Aucune décision automatisée produisant des effets juridiques n'est
-          prise à partir de ces données.
+          Ce site n'utilise ni cookies publicitaires, ni outil de mesure
+          d'audience.
         </p>
       </section>
     </div>

@@ -45,7 +45,7 @@ function ProjectCard({ project }: ProjectCardProps) {
 
   return (
     <>
-      <button type="button" className="project-card" onClick={open}>
+      <article className="project-card">
         <div className="project-card__preview">
           <img
             className="project-card__preview-image"
@@ -55,7 +55,12 @@ function ProjectCard({ project }: ProjectCardProps) {
           />
         </div>
         <div className="project-card__body">
-          <h3 className="project-card__title">{project.title}</h3>
+          <h3 className="project-card__title">
+            <button type="button" className="project-card__open" onClick={open}>
+              {project.title}
+              <span className="visually-hidden"> — Découvrir le projet</span>
+            </button>
+          </h3>
           <p className="project-card__description">{project.summary}</p>
           <div className="project-card__footer">
             <p className="project-card__stack">
@@ -64,7 +69,7 @@ function ProjectCard({ project }: ProjectCardProps) {
             <span className="project-card__detail">Découvrir le projet →</span>
           </div>
         </div>
-      </button>
+      </article>
 
       {modal(
         <div className="project-modal">

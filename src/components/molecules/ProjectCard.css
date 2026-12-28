@@ -1,4 +1,5 @@
 .project-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -57,6 +58,28 @@
     font-size: var(--font-size-four);
     font-weight: 400;
     color: var(--color-three);
+  }
+
+  .project-card__open {
+    display: block;
+    width: 100%;
+    text-align: left;
+    color: inherit;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &:has(.project-card__open:focus-visible) {
+    outline: 2px solid var(--color-one);
+    outline-offset: 3px;
   }
 
   .project-card__description {

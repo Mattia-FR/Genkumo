@@ -138,11 +138,16 @@ function ServiceCard({ service, onContact }: ServiceCardProps) {
 
   return (
     <>
-      <button type="button" className="service-card" onClick={open}>
+      <article className="service-card">
         <div className="service-card__icon">
           <ServiceIconSvg icon={icon} />
         </div>
-        <h3 className="service-card__title">{title}</h3>
+        <h3 className="service-card__title">
+          <button type="button" className="service-card__open" onClick={open}>
+            {title}
+            <span className="visually-hidden"> — Voir le détail</span>
+          </button>
+        </h3>
         <p className="service-card__price">
           <span
             className={
@@ -166,7 +171,7 @@ function ServiceCard({ service, onContact }: ServiceCardProps) {
           ))}
         </ul>
         <span className="service-card__detail">Voir le détail →</span>
-      </button>
+      </article>
 
       {modal(
         <div className="service-modal">

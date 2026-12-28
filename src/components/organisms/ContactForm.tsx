@@ -414,12 +414,11 @@ function ContactForm({ selectedProject = null, onPrivacy }: ContactFormProps) {
               </button>
 
               <p className="contact-form__privacy">
-                Les informations recueillies sont traitées par Bouvier Mattia
-                (Genkumo) pour répondre à votre demande. Les champs marqués d'un
-                astérisque sont obligatoires. Les données sont transmises à
-                Web3Forms pour l'acheminement du message. Vous disposez d'un
-                droit d'accès, de rectification, d'effacement et d'opposition.
-                Pour en savoir plus et exercer vos droits, consultez la{" "}
+                Les informations saisies sont utilisées par Mattia Bouvier
+                (Genkumo) pour répondre à votre demande et préparer un devis.
+                Elles sont transmises via Web3Forms, hors Union européenne. Pour
+                connaître les durées de conservation et exercer vos droits,
+                consultez la{" "}
                 <button
                   className="contact-form__privacy-link"
                   type="button"
@@ -427,10 +426,6 @@ function ContactForm({ selectedProject = null, onPrivacy }: ContactFormProps) {
                 >
                   politique de confidentialité
                 </button>
-                , ou écrivez à{" "}
-                <a className="contact-form__mailto" href={CONTACT_MAILTO}>
-                  {CONTACT_EMAIL}
-                </a>
                 .
               </p>
             </div>

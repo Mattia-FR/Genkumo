@@ -25,7 +25,7 @@ function Footer({ onPrivacy }: FooterProps) {
             Mentions légales
           </button>
           <button type="button" className="footer__legal" onClick={onPrivacy}>
-            Données personnelles
+            Politique de confidentialité
           </button>
         </div>
       </div>

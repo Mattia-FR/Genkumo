@@ -1,4 +1,5 @@
 .privacy-policy {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: var(--gap-size-three);
@@ -21,6 +22,16 @@
   color: color-mix(in srgb, var(--color-one) 70%, transparent);
 }
 
+.privacy-policy__intro,
+.privacy-policy__section p,
+.privacy-policy__list,
+.privacy-policy__table {
+  font-family: var(--font-one);
+  font-size: var(--font-size-three);
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--color-one) 80%, transparent);
+}
+
 .privacy-policy__section {
   display: flex;
   flex-direction: column;
@@ -36,20 +47,40 @@
   color: color-mix(in srgb, var(--color-one) 70%, transparent);
 }
 
-.privacy-policy__section p,
-.privacy-policy__list {
-  font-family: var(--font-one);
-  font-size: var(--font-size-three);
-  line-height: 1.6;
-  color: color-mix(in srgb, var(--color-one) 80%, transparent);
-}
-
 .privacy-policy__list {
   display: flex;
   flex-direction: column;
   gap: var(--gap-size-one);
   padding-left: 1.25rem;
   list-style: disc;
+}
+
+.privacy-policy__table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.privacy-policy__table th,
+.privacy-policy__table td {
+  padding: 0.7rem 0.75rem 0.7rem 0;
+  vertical-align: top;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-one) 12%, transparent);
+  font-weight: 400;
+}
+
+.privacy-policy__table th {
+  text-align: start;
+}
+
+.privacy-policy__table thead th {
+  font-weight: 600;
+  color: var(--color-one);
+}
+
+.privacy-policy__table tbody th {
+  font-weight: 500;
+  color: var(--color-one);
 }
 
 .privacy-policy__link {
@@ -60,5 +91,38 @@
 
   &:hover {
     text-decoration-thickness: 2px;
+  }
+}
+
+@container (width < 32rem) {
+  .privacy-policy__table,
+  .privacy-policy__table thead,
+  .privacy-policy__table tbody,
+  .privacy-policy__table tr,
+  .privacy-policy__table th,
+  .privacy-policy__table td {
+    display: block;
+  }
+
+  .privacy-policy__table thead {
+    display: none;
+  }
+
+  .privacy-policy__table tr {
+    padding-block: 0.75rem;
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--color-one) 12%, transparent);
+  }
+
+  .privacy-policy__table th,
+  .privacy-policy__table td {
+    padding: 0.15rem 0;
+    border-bottom: 0;
+  }
+
+  .privacy-policy__table td::before {
+    content: attr(data-label) " : ";
+    font-weight: 600;
+    color: var(--color-one);
   }
 }

@@ -58,16 +58,15 @@ export const FORM_PROCESSOR = {
 
 export const CNIL_COMPLAINT_URL = "https://www.cnil.fr/fr/plaintes";
 
-export const PRIVACY_UPDATED_AT = "23 décembre 2026";
+export const PRIVACY_UPDATED_AT = "27 décembre 2026";
 
 /**
  * Durées publiées dans la politique de confidentialité.
  * Les messages sans suite suivent le délai prospect du référentiel CNIL.
  */
 export const PRIVACY_RETENTION = {
-  unansweredRequest: "3 ans à compter du dernier contact de la personne",
-  clientAccounting: "10 ans",
-  formSubmissions: "3 ans",
+  unansweredRequest: "3 ans à compter de votre dernier contact",
+  formSubmissions: "30 jours",
   hostingLogs: "1 an",
 } as const;
 
