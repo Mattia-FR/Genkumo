@@ -20,7 +20,7 @@ export const CONTACT_EMAIL = "contact@genkumo.fr";
 export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}`;
 
 /** Clé publique Web3Forms : elle peut figurer dans le HTML client. */
-export const WEB3FORMS_ACCESS_KEY = "e04ca0cb-5644-4327-b8a6-d6a789aea0c2";
+export const WEB3FORMS_ACCESS_KEY = "81907678-5a15-41ec-a449-4a51729374d4";
 
 export const LEGAL_PUBLISHER = {
   name: "Bouvier Mattia",
