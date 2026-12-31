@@ -32,9 +32,11 @@
   }
 
   .header__logo-image {
-    width: 2rem;
+    display: block;
+    width: auto;
     height: 2rem;
     flex-shrink: 0;
+    color: var(--color-one);
   }
 
   .header__logo-text {

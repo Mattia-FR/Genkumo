@@ -1,5 +1,5 @@
-import logoImage from "../../assets/images/logo.webp";
 import { useNavbar } from "../../hooks/useNavbar";
+import Logo from "../atoms/Logo";
 import "./Header.css";
 
 const navLinks = [
@@ -22,14 +22,7 @@ function Header({ onContact }: HeaderProps) {
     >
       <div className="container header__inner">
         <a className="header__logo" href="/">
-          <img
-            className="header__logo-image"
-            src={logoImage}
-            alt=""
-            width={1254}
-            height={1254}
-            aria-hidden="true"
-          />
+          <Logo className="header__logo-image" />
           <span className="header__logo-text">Genkumo</span>
         </a>
 

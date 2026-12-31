@@ -1,4 +1,4 @@
-import logoImage from "../../assets/images/logo.webp";
+import logoImage from "../../assets/images/logo_genkumo.svg";
 import { getStructuredData } from "../../data/identity";
 
 const JSON_LD_ESCAPE: Record<string, string> = {

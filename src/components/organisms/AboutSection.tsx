@@ -1,5 +1,5 @@
-import logoImage from "../../assets/images/logo.webp";
 import { BRAND_DESCRIPTION } from "../../data/identity";
+import Logo from "../atoms/Logo";
 import "./AboutSection.css";
 
 function AboutSection() {
@@ -14,13 +14,7 @@ function AboutSection() {
           <p className="about-section__text">{BRAND_DESCRIPTION}</p>
         </div>
         <div className="about-section__visual">
-          <img
-            className="about-section__logo"
-            src={logoImage}
-            alt="Logo Genkumo"
-            width={1254}
-            height={1254}
-          />
+          <Logo className="about-section__logo" title="Logo Genkumo" />
         </div>
       </div>
     </section>

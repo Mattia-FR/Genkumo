@@ -46,9 +46,11 @@
   }
 
   .about-section__logo {
+    display: block;
     width: 100%;
     max-width: min(100%, 16rem);
     height: auto;
+    color: var(--color-three);
   }
 }
 
